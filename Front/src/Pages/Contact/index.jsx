@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { motion } from "motion/react";
 import contactImg from '../../assets/image/contact.jpg'
+import { FiClock, FiMapPin, FiPhone } from "react-icons/fi";
 export default function Contact() {
   const { t } = useTranslation();
 
@@ -243,13 +244,13 @@ export default function Contact() {
 
               {/* Office */}
               <address className="not-italic rounded-md border border-[#1b344e] bg-[#091827] p-5">
-                <div className="flex items-start gap-4">
+                <div className="flex items-center gap-4">
 
                   <span
                     className="text-2xl text-[#b8f500]"
                     aria-hidden="true"
                   >
-                    ⌖
+                    <FiMapPin/>
                   </span>
 
                   <div>
@@ -268,15 +269,14 @@ export default function Contact() {
               {/* Phone */}
               <div className="rounded-md border border-[#1b344e] bg-[#091827] p-5">
                 <div className="flex items-center gap-4">
-
                   <span
                     className="text-2xl text-[#b8f500]"
                     aria-hidden="true"
                   >
-                    ♧
+                    <FiPhone/>
                   </span>
 
-                  <div>
+                  <div className="flex gap-5 items-center">
                     <h3 className="mb-1 text-lg font-bold">
                       {contact.info.phone.title}
                     </h3>
@@ -335,7 +335,7 @@ export default function Contact() {
                     className="text-2xl text-[#b8f500]"
                     aria-hidden="true"
                   >
-                    ◷
+                    <FiClock/>
                   </span>
 
                   <div>

@@ -74,7 +74,7 @@ export default function ContactInfo() {
                         h-64
                         sm:h-80
                         md:h-96
-                        lg:h-[500px]
+                        lg:h-125
                         overflow-hidden
                     "
                 >
@@ -250,9 +250,9 @@ export default function ContactInfo() {
                             />
                         </motion.a>
 
-                        {/* Email */}
+                        {/* Phone2 */}
                         <motion.a
-                            href={`mailto:${contactInfo.emailValue}`}
+                            href={`tel:${contactInfo.phoneValue}`}
                             whileHover={{ x: 8 }}
                             transition={{ duration: 0.25 }}
                             className="
@@ -288,7 +288,7 @@ export default function ContactInfo() {
                                         duration-300
                                     "
                                 >
-                                    <FiMail />
+                                    <FiPhone />
                                 </div>
 
                                 <div className="min-w-0">
@@ -299,7 +299,7 @@ export default function ContactInfo() {
                                             mb-1
                                         "
                                     >
-                                        {contactInfo.email}
+                                        {contactInfo.phone}
                                     </p>
 
                                     <p
@@ -309,7 +309,7 @@ export default function ContactInfo() {
                                             truncate
                                         "
                                     >
-                                        {contactInfo.emailValue}
+                                        {contactInfo.phoneValue2}
                                     </p>
                                 </div>
                             </div>

@@ -34,11 +34,11 @@
     "info": {
       "office": {
         "title": "Head Office",
-        "address": "Mashhad, Ibn Sina Street, Between Ibn Sina 15 and 17"
+        "address": "Mashhad, Ibn Sina, between Ibn Sina 15 and 17, No. 245"
       },
       "phone": {
         "title": "Phone",
-        "numbers": ["+989105645615", "+989029523634"]
+        "numbers": ["0910-564-5615", "0902-952-3634"]
       },
       "email": {
         "title": "Email",
@@ -46,7 +46,7 @@
       },
       "hours": {
         "title": "Working Hours",
-        "time": "Saturday – Thursday, 08:00 AM – 04:00 PM"
+        "time": "Every day except Friday, 8:00 to 16:00"
       },
       "mapAlt": "Location of AgriFlow head office in Mashhad"
     },
@@ -137,7 +137,7 @@
   },
   "category": {
     "smallTitle": "PIPE CATEGORIES",
-    "bigTitle": "Built for every agricultural need.",
+    "bigTitle": "For transferring water from the source or pump to the branch pipes",
     "description": "Explore reliable solutions designed to support modern irrigation and agricultural systems.",
     "viewAll": "EXPLORE ALL CATEGORIES",
     "categoryCards": [
@@ -164,11 +164,12 @@
     "bigTitle": "Let's stay connected.",
     "description": "For more information, consultation, and details about our products and services, get in touch with us through the contact information below.",
     "phone": "Phone",
-    "phoneValue": "+98 21 1234 5678",
+    "phoneValue": "0910-5645-615",
+    "phoneValue2": "0902-9523-634",
     "email": "Email",
     "emailValue": "info@example.com",
     "address": "Address",
-    "addressValue": "Tehran, Iran"
+    "addressValue": "Mashhad, Sanabad Street, between Ibn Sina 15 and 17, No. 245"
   },
   "footer": {
     "description": "Expert insights on agricultural pipes and fittings, built for long-lasting performance.",
@@ -261,7 +262,7 @@
   "categoriesPage": {
     "hero": {
       "label": "Categories",
-      "title": "Explore Our",
+      "title": "View",
       "titleHighlight": "Categories",
       "description": "Explore our complete collection of irrigation products, water supply systems, fittings, valves, and other solutions for modern water distribution systems."
     },
@@ -306,28 +307,28 @@
     "seoDescription": "SEO Description",
     "categoryId": "Category ID"
   },
-"seo": {
-  "home": {
-    "title": "Modern Irrigation and Agricultural Solutions",
-    "description": "Explore AgriFlow's specialized irrigation and agricultural products and equipment. Discover practical solutions to improve irrigation systems and increase agricultural productivity.",
-    "keywords": "AgriFlow, irrigation, agriculture, irrigation equipment, agricultural products, PVC pipes, irrigation fittings"
-  },
-  "products": {
-    "title": "Agricultural and Irrigation Products",
-    "description": "Explore agricultural and irrigation products and equipment, review their specifications, and find the right solutions for your needs."
-  },
-  "categories": {
-    "title": "Product Categories",
-    "description": "Explore categories of agricultural products and irrigation equipment to find the products you need for agriculture and irrigation."
-  },
-  "about": {
-    "title": "About Us",
-    "description": "Get to know AgriFlow, a provider of agricultural and irrigation products and solutions dedicated to improving water management and increasing productivity."
-  },
-  "contact": {
-    "title": "Contact Us",
-    "description": "Contact AgriFlow's experts for professional advice, price inquiries, and information about agricultural and irrigation products and equipment.",
-    "keywords": "Contact AgriFlow, Get in touch with AgriFlow, irrigation consultation, irrigation equipment price inquiry, agricultural product support, irrigation equipment"
+  "seo": {
+    "home": {
+      "title": "Modern Irrigation and Agricultural Solutions",
+      "description": "Explore AgriFlow's specialized irrigation and agricultural products and equipment. Discover practical solutions to improve irrigation systems and increase agricultural productivity.",
+      "keywords": "AgriFlow, irrigation, agriculture, irrigation equipment, agricultural products, PVC pipes, irrigation fittings"
+    },
+    "products": {
+      "title": "Agricultural and Irrigation Products",
+      "description": "Explore agricultural and irrigation products and equipment, review their specifications, and find the right solutions for your needs."
+    },
+    "categories": {
+      "title": "Product Categories",
+      "description": "Explore categories of agricultural products and irrigation equipment to find the products you need for agriculture and irrigation."
+    },
+    "about": {
+      "title": "About Us",
+      "description": "Get to know AgriFlow, a provider of agricultural and irrigation products and solutions dedicated to improving water management and increasing productivity."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "description": "Contact AgriFlow's experts for professional advice, price inquiries, and information about agricultural and irrigation products and equipment.",
+      "keywords": "Contact AgriFlow, Get in touch with AgriFlow, irrigation consultation, irrigation equipment price inquiry, agricultural product support, irrigation equipment"
+    }
   }
-}
 }

@@ -420,36 +420,34 @@ export default function Products() {
         </motion.div>
       </motion.div>
       {/* Products */}
+
       <Swiper
         dir="rtl"
-        className='px-15!'
+        className="px-15!"
         slidesPerView={1}
-        loop={true}
-        spaceBetween={12}
+        spaceBetween={16}
+        loop={products.length > 3}
         autoplay={{
           delay: 3000,
           disableOnInteraction: false,
+          pauseOnMouseEnter: true,
         }}
         navigation
         modules={[Autoplay, Navigation]}
         breakpoints={{
           640: {
-            slidesPerView: 1,
+            slidesPerView: 2,
             spaceBetween: 16,
           },
-
           1024: {
-            slidesPerView: 2,
-            spaceBetween: 20,
-          },
-          1500: {
             slidesPerView: 3,
             spaceBetween: 20,
-          }
+          },
         }}
       >
         {items}
       </Swiper>
+
     </section>
   )
 }

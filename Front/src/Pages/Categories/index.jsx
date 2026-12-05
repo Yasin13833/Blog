@@ -24,7 +24,6 @@ export default function Categories() {
   const [page, setPage] = useState(1)
   const [totalPage, setTotalPage] = useState()
   const [loading, setLoading] = useState(true)
-  const navigate = useNavigate()
 
   useEffect(() => {
     const getCategories = async () => {

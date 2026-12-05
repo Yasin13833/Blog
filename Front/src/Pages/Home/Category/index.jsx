@@ -24,7 +24,6 @@ export default function Category() {
 
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true)
-  const navigate = useNavigate()
   useEffect(() => {
     (async () => {
       const result = await fetchData(
@@ -144,16 +143,13 @@ export default function Category() {
 
           <h2
             className="
-              text-2xl
-              leading-[1.2]
-
-              sm:text-3xl
-              md:text-4xl
-              lg:text-5xl
-
+              text-base
+              leading-normal
+              sm:text-2xl
+              md:text-3xl
+              lg:text-4xl
               font-semibold
               max-w-xl
-
               mb-4
               sm:mb-5
             "
@@ -292,25 +288,15 @@ export default function Category() {
                 <div
                   className="
                   w-full
-
                   h-36
-
                   sm:h-40
-
                   md:h-44
-
                   lg:h-40
-
                   xl:h-44
-
                   mb-5
-
                   overflow-hidden
-
                   rounded-lg
-
                   bg-black/10
-
                   relative
                 "
                 >
@@ -322,12 +308,10 @@ export default function Category() {
                     className="
                     w-full
                     h-full
-                    object-cover
-
+                    object-contain
                     transition-transform
                     duration-500
                     ease-out
-
                     group-hover:scale-110
                   "
                   />
@@ -353,51 +337,8 @@ export default function Category() {
                   />
                 </div>
 
-                {/* ================= ICON ================= */}
-
-                <div
-                  className="
-                  w-9
-                  h-9
-
-                  sm:w-10
-                  sm:h-10
-
-                  rounded-full
-
-                  flex
-                  items-center
-                  justify-center
-
-                  text-lime-400
-
-                  bg-lime-400/10
-
-                  border
-                  border-lime-400/20
-
-                  text-base
-                  sm:text-lg
-
-                  mb-4
-
-                  transition-all
-                  duration-300
-
-                  group-hover:bg-lime-400
-                  group-hover:text-[#1643a0]
-                  group-hover:scale-110
-                "
-                >
-                  {index === 0 && <FiDroplet />}
-                  {index === 1 && <FiDroplet />}
-                  {index === 2 && <FiTruck />}
-                  {index === 3 && <FiLink />}
-                  {index >= 4 && <FiDroplet />}
-                </div>
-
+              
                 {/* ================= TITLE ================= */}
-
                 <h3
                   className="
                   text-xs
@@ -425,16 +366,11 @@ export default function Category() {
 
                 <p
                   className="
-                  text-[9px]
-
-                  sm:text-[10px]
-
-                  leading-5
-
+                  sm:text-[14px]
+                  leading-6
+                  text-justify
                   text-white/50
-
                   line-clamp-3
-
                   mb-5
                 "
                 >
