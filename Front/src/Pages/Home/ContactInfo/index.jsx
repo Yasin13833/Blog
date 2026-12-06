@@ -25,7 +25,7 @@ export default function ContactInfo() {
                 w-full
                 min-h-screen
                 overflow-hidden
-                bg-[#A3C957]
+                bg-[#6a892b]
                 px-5
                 py-16
                 sm:px-10
