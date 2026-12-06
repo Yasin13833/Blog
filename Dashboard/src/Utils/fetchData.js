@@ -1,7 +1,7 @@
 import { store } from "../Store";
 import { removeToken } from "../Store/Slice/auth";
 
-const API_BASE = (import.meta.env.VITE_BASE_API || "http://localhost:5000/api").replace(/\/$/, "");
+const API_BASE = (import.meta.env.VITE_BASE_API || "http://localhost:5001/api").replace(/\/$/, "");
 
 export const getApiBase = () => API_BASE;
 export const getServerOrigin = () => API_BASE.replace(/\/api\/?$/, "");

@@ -757,8 +757,6 @@ export default function AboutUs() {
         </div>
       </section>
 
-
-
       <section className="border-b border-[#203445]">
 
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-4 px-6 py-6 sm:px-10 lg:grid-cols-2 lg:px-16">
