@@ -25,14 +25,14 @@ export default function ContactInfo() {
                 w-full
                 min-h-screen
                 overflow-hidden
-                bg-[#6a892b]
-                px-5
-                py-16
+bg-[linear-gradient(120deg,#168B9A_0%,#164B68_50%,#102B46_100%)]
+
+py-16
                 sm:px-10
                 lg:px-20
                 flex
-                items-center
-            "
+                items-center"
+
         >
             <div
                 className="
