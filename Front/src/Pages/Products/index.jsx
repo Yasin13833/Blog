@@ -570,10 +570,8 @@ export default function Products() {
 
                             {products.map(
                                 (item, index) => (
-                                    <Link to={`/detail-product/${item?._id}`}>
+                                    <Link to={`/detail-product/${item?._id}`}  key={item?._id}>
                                         <motion.div
-
-                                            key={item?._id}
                                             initial={{
                                                 opacity: 0,
                                                 y: 50,
@@ -620,7 +618,7 @@ export default function Products() {
 
                                                 <motion.img
                                                     src={
-                                                       resolveMediaUrl(item.thumbnail)
+                                                        resolveMediaUrl(item.thumbnail)
                                                     }
                                                     alt={
                                                         item?.name || ""

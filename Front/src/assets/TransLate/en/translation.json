@@ -172,21 +172,55 @@
     "addressValue": "Mashhad, Sanabad Street, between Ibn Sina 15 and 17, No. 245"
   },
   "footer": {
-    "description": "Expert insights on agricultural pipes and fittings, built for long-lasting performance.",
-    "productsTitle": "PRODUCTS",
+    "description": "Specialized information about agricultural pipes and fittings, built for long-lasting performance.",
+    "productsTitle": "Products",
     "products": [
-      "Water Supply Pipes",
-      "Drainage Solutions",
-      "Suction & Delivery",
-      "Fittings & Connectors"
+      {
+        "text": "Drip Irrigation Fittings",
+        "link": "/products?category=6b1035d092ac1d748b8a1665"
+      },
+      {
+        "text": "Saddle Fittings",
+        "link": "/products?category=6b10312b92ac1d748b8a15e6"
+      },
+      {
+        "text": "Sewage Fittings",
+        "link": "/products?category=6b0fd6f192ac1d748b8a129f"
+      },
+      {
+        "text": "Electrofusion Fittings",
+        "link": "/products?category=6b0ee32d92ac1d748b8a0fe8"
+      },
+      {
+        "text": "Welded Fittings",
+        "link": "/products?category=6b0e5d3092ac1d748b8a0c56"
+      },
+      {
+        "text": "Polyethylene Compression Fittings",
+        "link": "/products?category=6b0c4c0d92ac1d748b8a05b0"
+      }
     ],
-    "companyTitle": "COMPANY",
-    "company": ["About Us", "Contact Us", "All Products"],
-    "legalTitle": "LEGAL",
-    "legal": ["Privacy Policy", "Terms of Use"],
-    "contactButton": "CONTACT US",
-    "copyright": "© 2026 AgriFlow. All rights reserved.",
-    "bottomText": "Agricultural Pipes & Fittings"
+    "companyTitle": "Pages",
+    "company": [
+      {
+        "text": "Products",
+        "link": "/products"
+      },
+      {
+        "text": "About Us",
+        "link": "/about"
+      },
+      {
+        "text": "Contact Us",
+        "link": "/contact"
+      },
+      {
+        "text": "Categories",
+        "link": "/categories"
+      }
+    ],
+    "contactButton": "Contact Us",
+    "logoText" : "Water Wealth Creators"
   },
   "about": {
     "hero": {

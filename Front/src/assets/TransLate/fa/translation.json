@@ -175,19 +175,52 @@
     "description": "اطلاعات تخصصی درباره لوله‌ها و اتصالات کشاورزی، ساخته شده برای عملکردی ماندگار.",
     "productsTitle": "محصولات",
     "products": [
-      "لوله‌های انتقال آب",
-      "راهکارهای زهکشی",
-      "مکش و انتقال",
-      "اتصالات و رابط‌ها"
+     {
+      "text" : "اتصالات قطره ای",
+      "link" : "/products?category=6b1035d092ac1d748b8a1665"
+     },
+     {
+      "text" : "اتصالات کمربندی",
+      "link" : "/products?category=6b10312b92ac1d748b8a15e6"
+     },
+     {
+      "text" : "اتصالات فاضلابی",
+      "link" : "/products?category=6b0fd6f192ac1d748b8a129f"
+     },
+     {
+      "text" : "اتصالات الکتروفیوژن",
+      "link" : "/products?category=6b0ee32d92ac1d748b8a0fe8"
+     },
+     {
+      "text" : "اتصالات جوشی",
+      "link" : "/products?category=6b0e5d3092ac1d748b8a0c56"
+     },
+     {
+      "text" : "اتصالات پیچی پلی اتیلن",
+      "link" : "/products?category=6b0c4c0d92ac1d748b8a05b0"
+     }
     ],
-    "companyTitle": "شرکت",
-    "company": ["درباره ما", "تماس با ما", "همه محصولات"],
-    "legalTitle": "قوانین",
-    "legal": ["حریم خصوصی", "شرایط استفاده"],
+    "companyTitle": "صفحات",
+    "company": [
+      {
+        "text" : "محصولات",
+        "link" : "/products"
+      },
+      {
+        "text" : "درباره ما",
+        "link" : "/about"
+      },
+      {
+        "text" : "تماس با ما",
+        "link" : "/contact"
+      },
+      {
+        "text" : "دسته بندی",
+        "link" : "/categories"
+      }
+    ],
     "contactButton": "تماس با ما",
-    "copyright": "© ۲۰۲۶ AgriFlow. تمامی حقوق محفوظ است.",
-
-    "bottomText": "لوله‌ها و اتصالات کشاورزی"
+    "logoText" : "ثروت آفرینان آب"
   },
   "categoriesPage": {
     "hero": {

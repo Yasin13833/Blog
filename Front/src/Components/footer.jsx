@@ -2,6 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { FiArrowUpRight } from "react-icons/fi";
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 
 export default function Footer() {
 
@@ -12,8 +13,28 @@ export default function Footer() {
   });
 
   return (
-    <footer className="w-full bg-[#080c12] text-white">
-
+    <footer className="
+    relative
+    w-full
+    overflow-hidden
+    bg-gradient-to-br
+    from-[#102B43]
+    via-[#0B2035]
+    to-[#061626]
+    text-white
+">
+      <div className="
+    pointer-events-none
+    absolute
+    -top-40
+    left-1/2
+    -translate-x-1/2
+    w-[600px]
+    h-[300px]
+    rounded-full
+    bg-sky-400/10
+    blur-[120px]
+"/>
       {/* Main Footer */}
       <div className="
         max-w-7xl
@@ -24,7 +45,7 @@ export default function Footer() {
         lg:px-16
       ">
 
-        <div  className="
+        <div className="
     flex
     flex-col
     gap-10
@@ -64,22 +85,10 @@ export default function Footer() {
             <div className="flex items-center gap-3 justify-center">
 
               <div className="
-                w-9
-                h-9
-                rounded-full
-                border-4
-                border-lime-400
-                flex
-                items-center
-                justify-center
-                text-lime-400
+                w-15
+                h-15  
               ">
-                <div className="
-                  w-3
-                  h-3
-                  rounded-full
-                  bg-lime-400
-                " />
+                <img src="Logo.png" alt="" />
               </div>
 
               <div className="
@@ -88,8 +97,7 @@ export default function Footer() {
                 leading-4
                 tracking-wide
               ">
-                AGRI<br />
-                FLOW
+               <span>{footer.logoText}</span>
               </div>
 
             </div>
@@ -145,11 +153,12 @@ export default function Footer() {
 
               {footer.products.map((item, index) => (
 
-                <motion.a
-                  key={index}
-                  href="#"
-                  whileHover={{ x: 5 }}
-                  className="
+                <Link to={item.link}>
+                  <motion.div
+                    key={index}
+                    href="#"
+                    whileHover={{ x: 5 }}
+                    className="
                     w-fit
                     text-sm
                     text-white/70
@@ -157,9 +166,10 @@ export default function Footer() {
                     transition-colors
                     duration-300
                   "
-                >
-                  {item}
-                </motion.a>
+                  >
+                    {item.text}
+                  </motion.div>
+                </Link>
 
               ))}
 
@@ -203,11 +213,11 @@ export default function Footer() {
 
               {footer.company.map((item, index) => (
 
-                <motion.a
-                  key={index}
-                  href="#"
-                  whileHover={{ x: 5 }}
-                  className="
+                <Link to={item.link} key={index}>
+                  <motion.div
+                    href="#"
+                    whileHover={{ x: 5 }}
+                    className="
                     w-fit
                     text-sm
                     text-white/70
@@ -215,9 +225,10 @@ export default function Footer() {
                     transition-colors
                     duration-300
                   "
-                >
-                  {item}
-                </motion.a>
+                  >
+                    {item.text}
+                  </motion.div>
+                </Link>
 
               ))}
 
@@ -226,62 +237,7 @@ export default function Footer() {
           </motion.div>
 
 
-          {/* Legal */}
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 30
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0
-            }}
-            viewport={{
-              once: true
-            }}
-            transition={{
-              duration: 0.6,
-              delay: 0.3
-            }}
-          >
-
-            <h3 className="
-            text-center
-              text-xs
-              font-semibold
-              tracking-[0.2em]
-              text-lime-400
-              mb-6
-            ">
-              {footer.legalTitle}
-            </h3>
-
-
-            <div className="flex flex-col gap-4 justify-center items-center">
-
-              {footer.legal.map((item, index) => (
-
-                <motion.a
-                  key={index}
-                  href="#"
-                  whileHover={{ x: 5 }}
-                  className="
-                    w-fit
-                    text-sm
-                    text-white/70
-                    hover:text-white
-                    transition-colors
-                    duration-300
-                  "
-                >
-                  {item}
-                </motion.a>
-
-              ))}
-
-            </div>
-
-          </motion.div>
+      
 
 
           {/* Contact Button */}
@@ -350,46 +306,6 @@ export default function Footer() {
 
       </div>
 
-
-      {/* Bottom */}
-      <div className="
-        border-t
-        border-white/10
-      ">
-
-        <div className="
-          max-w-7xl
-          mx-auto
-          px-6
-          py-5
-          sm:px-10
-          lg:px-16
-          flex
-          flex-col
-          sm:flex-row
-          items-center
-          justify-between
-          gap-3
-        ">
-
-          <p className="
-            text-xs
-            text-white/40
-          ">
-            {footer.copyright}
-          </p>
-
-
-          <p className="
-            text-xs
-            text-white/40
-          ">
-            {footer.bottomText}
-          </p>
-
-        </div>
-
-      </div>
 
     </footer>
   );
