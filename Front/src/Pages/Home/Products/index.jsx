@@ -293,7 +293,7 @@ export default function Products() {
     )
   })
   return (
-    <section className="w-full min-h-screen bg-[#102B46] text-white px-6 py-16 sm:px-10 lg:px-20"
+    <section className="w-full min-h-screen bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)] text-white px-6 py-16 sm:px-10 lg:px-20"
       aria-labelledby="products-heading"
     >
 

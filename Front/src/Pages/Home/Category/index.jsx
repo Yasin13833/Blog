@@ -50,7 +50,7 @@ export default function Category() {
       className="
         w-full
         min-h-screen
-        bg-[#087E8B]
+bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)]
         text-white
 
         px-4
