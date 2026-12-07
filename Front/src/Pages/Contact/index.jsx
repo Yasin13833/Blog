@@ -250,7 +250,7 @@ export default function Contact() {
                     className="text-2xl text-[#b8f500]"
                     aria-hidden="true"
                   >
-                    <FiMapPin/>
+                    <FiMapPin />
                   </span>
 
                   <div>
@@ -273,7 +273,7 @@ export default function Contact() {
                     className="text-2xl text-[#b8f500]"
                     aria-hidden="true"
                   >
-                    <FiPhone/>
+                    <FiPhone />
                   </span>
 
                   <div className="flex gap-5 items-center">
@@ -335,7 +335,7 @@ export default function Contact() {
                     className="text-2xl text-[#b8f500]"
                     aria-hidden="true"
                   >
-                    <FiClock/>
+                    <FiClock />
                   </span>
 
                   <div>
@@ -352,32 +352,28 @@ export default function Contact() {
               </div>
 
               {/* Map Placeholder */}
-              <div
-                className="relative h-[195px] overflow-hidden rounded-md border border-[#1b344e] bg-[#0b1c2d]"
-                role="img"
-                aria-label={contact.info.mapAlt}
+              <a
+                href="https://nshn.ir/7b1dsCWJjgsE"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative block h-[195px] overflow-hidden rounded-md border border-[#1b344e] cursor-pointer"
+                aria-label="مشاهده موقعیت ما در نشان"
               >
-
-                <div
-                  className="absolute inset-0 opacity-30"
-                  aria-hidden="true"
-                >
-                  <div className="h-full w-full bg-[linear-gradient(#31506c_1px,transparent_1px),linear-gradient(90deg,#31506c_1px,transparent_1px)] bg-[size:55px_55px]" />
-                </div>
-
-                <div
-                  className="absolute left-0 top-[55%] h-3 w-full rotate-[-4deg] bg-blue-600/80 blur-[1px]"
-                  aria-hidden="true"
+                <img
+                  src="/neshan-map.jpg"
+                  alt="نقشه موقعیت ما در نشان"
+                  className="h-full w-full object-cover"
                 />
 
-                <div
-                  className="absolute left-[43%] top-[38%] text-5xl text-[#b8f500]"
-                  aria-hidden="true"
-                >
-                  📍
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071321]/80 to-transparent" />
 
-              </div>
+                <div className="absolute bottom-3 right-3 flex items-center gap-2 text-white">
+                  <span>📍</span>
+                  <span className="text-sm font-medium">
+                    مشاهده موقعیت در نشان
+                  </span>
+                </div>
+              </a>
 
             </div>
           </div>
