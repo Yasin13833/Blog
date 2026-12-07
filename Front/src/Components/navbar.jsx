@@ -146,17 +146,36 @@ export default function Navbar() {
         initial={{ y: -50 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
-        className="
-          w-full
-          h-16
-          bg-black
-          border-b
-          border-white/10
-          fixed top-0 left-0 right-0
-          z-50
-        "
+          className="
+        w-full
+        h-16
+        fixed top-0 left-0 right-0
+        z-50
+
+        bg-gradient-to-r
+        from-[#061B32]/85
+        via-[#0B3655]/75
+        to-[#126078]/70
+
+        backdrop-blur-2xl
+
+        border-b
+        border-white/15
+
+        shadow-[0_8px_30px_rgba(0,20,45,0.25)]
+
+        before:content-['']
+        before:absolute
+        before:inset-x-10
+        before:top-0
+        before:h-px
+        before:bg-gradient-to-r
+        before:from-transparent
+        before:via-cyan-200/50
+        before:to-transparent
+    "
       >
-        <nav
+        <div
           className="
             h-full
             w-full
@@ -531,7 +550,7 @@ export default function Navbar() {
               </motion.div>
             )}
           </AnimatePresence>
-        </nav>
+        </div>
       </motion.nav>
 
       {/* ================= SEARCH MODAL ================= */}

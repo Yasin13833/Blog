@@ -65,7 +65,10 @@ export default function Products() {
     flex-col
     overflow-hidden
     rounded-3xl
-    bg-[#111]
+     bg-linear-to-br
+    from-[#102B43]
+    via-[#0B2035]
+    to-[#071626]
     border
     border-white/10
     hover:border-lime-400/40
@@ -83,7 +86,7 @@ export default function Products() {
   lg:h-72
   shrink-0
   overflow-hidden
-  bg-[#0b0f0c]">
+  bg-[#0A1B2B]">
 
               <motion.img
                 src={resolveMediaUrl(e.thumbnail)}

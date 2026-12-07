@@ -48,7 +48,7 @@ py-16
                     items-center
                 "
             >
-                {/* Image */}
+                {/* video */}
                 <motion.div
                     initial={{
                         opacity: 0,

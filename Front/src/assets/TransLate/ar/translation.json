@@ -173,22 +173,55 @@
     "addressValue": "مشهد، شارع سناباد، بين شارعي ابن سينا ​​15 و17، رقم 245"
   },
   "footer": {
-    "description": "معلومات وخبرات متخصصة حول الأنابيب والوصلات الزراعية، مصممة لأداء يدوم طويلاً.",
+    "description": "معلومات متخصصة حول الأنابيب والوصلات الزراعية، مصممة لأداء موثوق يدوم طويلاً.",
     "productsTitle": "المنتجات",
     "products": [
-      "أنابيب إمداد المياه",
-      "حلول تصريف المياه",
-      "الشفط والنقل",
-      "الوصلات والتجهيزات"
+      {
+        "text": "وصلات الري بالتنقيط",
+        "link": "/products?category=6b1035d092ac1d748b8a1665"
+      },
+      {
+        "text": "وصلات الأحزمة",
+        "link": "/products?category=6b10312b92ac1d748b8a15e6"
+      },
+      {
+        "text": "وصلات الصرف الصحي",
+        "link": "/products?category=6b0fd6f192ac1d748b8a129f"
+      },
+      {
+        "text": "وصلات اللحام الكهربائي",
+        "link": "/products?category=6b0ee32d92ac1d748b8a0fe8"
+      },
+      {
+        "text": "وصلات اللحام",
+        "link": "/products?category=6b0e5d3092ac1d748b8a0c56"
+      },
+      {
+        "text": "وصلات البولي إيثيلين الملولبة",
+        "link": "/products?category=6b0c4c0d92ac1d748b8a05b0"
+      }
     ],
-    "companyTitle": "الشركة",
-    "company": ["من نحن", "اتصل بنا", "جميع المنتجات"],
-    "legalTitle": "قانوني",
-    "legal": ["سياسة الخصوصية", "شروط الاستخدام"],
+    "companyTitle": "الصفحات",
+    "company": [
+      {
+        "text": "المنتجات",
+        "link": "/products"
+      },
+      {
+        "text": "من نحن",
+        "link": "/about"
+      },
+      {
+        "text": "اتصل بنا",
+        "link": "/contact"
+      },
+      {
+        "text": "الفئات",
+        "link": "/categories"
+      }
+    ],
     "contactButton": "اتصل بنا",
-    "copyright": "© 2026 AgriFlow. جميع الحقوق محفوظة.",
-
-    "bottomText": "الأنابيب والوصلات الزراعية"
+    "logoText" : "صُنّاعُ ثروةِ الماء"
   },
   "categoriesPage": {
     "hero": {

@@ -30,33 +30,20 @@ export default function Slider() {
             {/* Soft top fade */}
             <div
                 className="
-                    pointer-events-none
-                    absolute
-                    inset-x-0
-                    top-0
-                    z-20
-                    h-60
-                    bg-linear-to-b
-                    from-[#0a0f16]/70
-                    to-transparent
-                "
+        pointer-events-none
+        absolute
+        inset-x-0
+        top-0
+        z-20
+        h-60
+        bg-linear-to-b
+from-[#061B32]/80
+via-[#0B3655]/35
+to-transparent
+        to-transparent
+    "
             />
 
-            {/* Soft right fade */}
-            <div
-                className="
-                    pointer-events-none
-                    absolute
-                    inset-y-0
-                    right-0
-                    z-20
-                    w-1/6
-                    bg-linear-to-l
-                    from-[#0a0f16]/80
-                    via-[#0a0f16]/30
-                    to-transparent
-                "
-            />
 
             {/* IMAGE - RIGHT */}
             <div className="w-7/12 h-full ml-auto">
@@ -81,6 +68,7 @@ export default function Slider() {
                             h-full
                             object-cover
                             select-none
+                            brightness-80
                         "
                     />
                 </div>
@@ -93,7 +81,10 @@ export default function Slider() {
                     z-10
                     w-5/12
                     h-full
-                    bg-black
+                    bg-gradient-to-br
+from-[#061B32]
+via-[#0B3655]
+to-[#126078]
                     text-white
                     flex
                     flex-col
@@ -193,8 +184,8 @@ export default function Slider() {
 
                 {/* Button */}
                 <Link to={"products"}>
-                    
-                        <span className="
+
+                    <span className="
                         flex
                         items-center
                         justify-center
@@ -220,24 +211,26 @@ export default function Slider() {
                         transition-all
                         duration-200
                     ">
-                            {slider.button}
-                        </span>
-                
+                        {slider.button}
+                    </span>
+
                 </Link>
 
                 {/* Left fade */}
                 <div
                     className="
-                        pointer-events-none
-                        absolute
-                        w-30
-                        h-full
-                        top-0
-                        left-full
-                        bg-linear-to-r
-                        from-black
-                        to-transparent
-                    "
+        pointer-events-none
+        absolute
+        w-10
+        h-full
+        top-0
+        left-full
+       bg-linear-to-r
+from-[#061B32]
+via-[#0B3655]/40
+
+        to-transparent
+    "
                 />
             </div>
         </section>
