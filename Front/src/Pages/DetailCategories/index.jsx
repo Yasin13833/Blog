@@ -230,12 +230,15 @@ export default function CategoryDetail() {
         <main
             dir={direction}
             className="
-                min-h-screen
-                w-full
-                bg-[#080d14]
-                text-white
-                overflow-hidden
-            "
+    min-h-screen
+    w-full
+    bg-linear-to-br
+    from-[#0B2945]
+    via-[#071A2D]
+    to-[#050F1B]
+    text-white
+    overflow-hidden
+"
         >
 
 
@@ -262,49 +265,6 @@ export default function CategoryDetail() {
                 "
             >
 
-                {/* Background */}
-
-                <div
-                    className="
-                        absolute
-                        inset-0
-                        bg-linear-to-br
-                        from-[#101c2d]
-                        via-[#080d14]
-                        to-[#080d14]
-                    "
-                />
-
-                {/* Main Glow */}
-
-                <div
-                    className="
-                        absolute
-                        w-125
-                        h-125
-                        rounded-full
-                        bg-lime-400/10
-                        blur-[150px]
-                        -left-40
-                        top-1/2
-                        -translate-y-1/2
-                    "
-                />
-
-                {/* Small Glow */}
-
-                <div
-                    className="
-                        absolute
-                        w-80
-                        h-80
-                        rounded-full
-                        bg-lime-400/5
-                        blur-[120px]
-                        right-20
-                        top-20
-                    "
-                />
 
                 <div
                     className="
@@ -356,15 +316,18 @@ export default function CategoryDetail() {
 
                             <div
                                 className="
-                                    relative
-                                    aspect-square
-                                    rounded-[2rem]
-                                    overflow-hidden
-                                    bg-[#101720]
-                                    border
-                                    border-white/10
-                                    shadow-[0_30px_100px_rgba(0,0,0,0.4)]
-                                "
+    relative
+    aspect-square
+    rounded-[2rem]
+    overflow-hidden
+    bg-linear-to-br
+    from-[#123B5A]
+    via-[#0B2945]
+    to-[#071626]
+    border
+    border-sky-300/15
+    shadow-[0_30px_100px_rgba(0,15,35,0.4)]
+"
                             >
 
                                 {/* Image Glow */}
@@ -795,21 +758,6 @@ export default function CategoryDetail() {
             </section>
 
 
-            {/* =================================================
-                DESCRIPTION
-            ================================================= */}
-
-
-
-
-            {/* =================================================
-                CATEGORY INFORMATION
-            ================================================= */}
-
-
-            {/* =================================================
-                SEO
-            ================================================= */}
 
 
 

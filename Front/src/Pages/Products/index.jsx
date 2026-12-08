@@ -1,11 +1,10 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { useTranslation } from "react-i18next";
 
 import {
     FiArrowUpRight,
     FiSearch,
-    FiFilter,
 } from "react-icons/fi";
 
 import { motion } from "motion/react";
@@ -14,31 +13,26 @@ import { fetchData, resolveMediaUrl } from "../../Utils/fetchData";
 
 import Notify from "../../Utils/Notify";
 
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import ProductSkeleton from "../../Components/Skeleton/ProductSekeleton";
 
 export default function Products() {
-
-    const navigate = useNavigate();
-
     const { t, i18n } = useTranslation();
     const lang = i18n.language;
-
+    const navigate = useNavigate()
     const product = t("product", {
         returnObjects: true,
     });
 
     const [searchParams] = useSearchParams();
 
-    const category = searchParams.get("category");
     const brand = searchParams.get("brand");
-
     const [products, setProducts] = useState([]);
     const [search, setSearch] = useState("");
+    const location = useLocation()
+    let footerLink = location.search.split('=')?.at(-1);
 
-    const [activeCategory, setActiveCategory] = useState(
-        category || "all"
-    );
+
 
     const [activeBrand, setActiveBrand] = useState(
         brand || "all"
@@ -46,24 +40,55 @@ export default function Products() {
 
     const [loading, setLoading] = useState(true);
     const [sort, setSort] = useState("order");
-
+    const [category, setCategory] = useState()
     const [page, setPage] = useState(1);
     const [totalPage, setTotalPage] = useState(0);
-
+    const [filterCat, setFilterCat] = useState()
     const LIMIT = 6;
 
     // ================= SYNC URL FILTERS =================
 
     useEffect(() => {
 
-        setActiveCategory(category || "all");
         setActiveBrand(brand || "all");
 
         setPage(1);
 
-    }, [category, brand]);
+    }, [brand]);
 
 
+    // categoryFilter
+
+
+    useEffect(() => {
+        (async () => {
+            const result = await fetchData(`/public/product-categories?lang=${lang}`)
+            console.log(result)
+            if (result.success) {
+                setCategory(result.data)
+            } else {
+                Notify('error', 'خطا در بارگزاری دسته بندی')
+            }
+        })()
+    }, [lang])
+
+    const items = category?.map((item, index) => {
+        return (
+            <button
+                key={index}
+                onClick={() => {
+                    setFilterCat(item._id);
+                    navigate('/products')
+                }}
+                className="px-5 py-2.5 rounded-xl text-xs font-medium cursor-pointer
+            bg-white/[0.03] border border-white/10
+            text-white/60 hover:text-lime-400
+            hover:bg-lime-400/10 transition-all"
+            >
+                {item.name}
+            </button>
+        );
+    });
     // ================= GET PRODUCTS =================
 
     useEffect(() => {
@@ -93,17 +118,14 @@ export default function Products() {
 
                 }
 
-
-                // Category
-
-                if (activeCategory !== "all") {
-
-                    params.set(
-                        "category",
-                        activeCategory
-                    );
-
+                if (filterCat) {
+                    params.set('category', filterCat)
                 }
+
+                if (footerLink) {
+                    params.set("category", footerLink)
+                }
+
 
 
                 // Brand
@@ -172,29 +194,16 @@ export default function Products() {
     }, [
         lang,
         sort,
-        activeCategory,
         activeBrand,
         search,
         LIMIT,
-        page
+        page,
+        filterCat,
+        footerLink
     ]);
 
 
-    // ================= CATEGORIES =================
 
-
-    const categories = useMemo(() => {
-        return [
-            ...new Map(
-                products
-                    .filter((item) => item.categoryId?._id)
-                    .map((item) => [
-                        item.categoryId._id,
-                        item.categoryId,
-                    ])
-            ).values(),
-        ];
-    }, [products]);
 
     return (
 
@@ -209,27 +218,27 @@ export default function Products() {
 
             <section
                 className="
-                    relative
-                    min-h-[55vh]
-                    flex
-                    items-center
-                    overflow-hidden
-                    border-b
-                    border-white/10
-                "
+        relative
+        min-h-[55vh]
+        flex
+        items-center
+        overflow-hidden
+        border-b
+        border-sky-300/15
+    "
             >
 
                 {/* Background */}
 
                 <div
                     className="
-                        absolute
-                        inset-0
-                        bg-linear-to-br
-                        from-[#101c2d]
-                        via-[#080d14]
-                        to-[#080d14]
-                    "
+            absolute
+            inset-0
+            bg-linear-to-br
+            from-[#123B5A]
+            via-[#0B2945]
+            to-[#061B32]
+        "
                 />
 
 
@@ -237,15 +246,15 @@ export default function Products() {
 
                 <div
                     className="
-                        absolute
-                        w-100
-                        h-100
-                        rounded-full
-                        bg-lime-400/10
-                        blur-[120px]
-                        -right-30
-                        top-10
-                    "
+            absolute
+            w-100
+            h-100
+            rounded-full
+            bg-sky-400/15
+            blur-[120px]
+            -right-30
+            top-10
+        "
                 />
 
 
@@ -263,28 +272,28 @@ export default function Products() {
                         ease: [0.22, 1, 0.36, 1],
                     }}
                     className="
-                        relative
-                        z-10
-                        w-full
-                        max-w-7xl
-                        mx-auto
-                        px-6
-                        sm:px-10
-                        lg:px-16
-                        pt-32
-                        pb-20
-                    "
+            relative
+            z-10
+            w-full
+            max-w-7xl
+            mx-auto
+            px-6
+            sm:px-10
+            lg:px-16
+            pt-32
+            pb-20
+        "
                 >
 
                     {/* Small title */}
 
                     <p
                         className="
-                            text-lime-400
-                            text-xs
-                            tracking-[0.2em]
-                            mb-5
-                        "
+                text-[#A7FF21]
+                text-xs
+                tracking-[0.2em]
+                mb-5
+            "
                     >
                         ○ {product.smallTitle}
                     </p>
@@ -294,13 +303,14 @@ export default function Products() {
 
                     <h1
                         className="
-                            text-4xl
-                            sm:text-5xl
-                            lg:text-7xl
-                            font-semibold
-                            leading-tight
-                            max-w-3xl
-                        "
+                text-4xl
+                sm:text-5xl
+                lg:text-7xl
+                font-semibold
+                leading-tight
+                max-w-3xl
+                text-white
+            "
                     >
                         {product.bigTitle}
                     </h1>
@@ -310,13 +320,13 @@ export default function Products() {
 
                     <p
                         className="
-                            mt-6
-                            max-w-2xl
-                            text-sm
-                            sm:text-base
-                            leading-7
-                            text-white/50
-                        "
+                mt-6
+                max-w-2xl
+                text-sm
+                sm:text-base
+                leading-7
+                text-sky-100/70
+            "
                     >
                         {product.description}
                     </p>
@@ -330,13 +340,16 @@ export default function Products() {
 
             <section
                 className="
-                    max-w-7xl
-                    mx-auto
-                    px-6
-                    sm:px-10
-                    lg:px-16
-                    py-16
-                "
+    mx-auto
+    px-6
+    sm:px-10
+    lg:px-20
+    py-16
+    bg-linear-to-br
+    from-[#081F35]
+    via-[#061626]
+    to-[#050F1B]
+"
             >
 
                 {/* ================= FILTER ================= */}
@@ -386,8 +399,7 @@ export default function Products() {
 
                         <div className="w-full flex flex-wrap items-center gap-3">
 
-                            <button
-                                onClick={() => setActiveCategory("all")}
+                            <button onClick={() => setFilterCat(null)}
                                 className="px-5 py-2.5 rounded-xl text-xs font-medium cursor-pointer
         bg-white/[0.03] border border-white/10
         text-white/60 hover:text-lime-400
@@ -396,23 +408,9 @@ export default function Products() {
                                 {t('product.viewAll')}
                             </button>
 
-                            {categories.map((category) => (
-                                <button
-                                    key={category._id}
-                                    onClick={() => {
-                                        setActiveCategory(category._id);
-                                        setPage(1);
-                                    }}
-                                    className={`px-5 py-2.5 rounded-xl text-xs font-medium cursor-pointer
-            border transition-all duration-300
-            ${activeCategory === category._id
-                                            ? "bg-lime-400 text-black border-lime-400"
-                                            : "bg-white/[0.03] border-white/10 text-white/60 hover:text-lime-400 hover:bg-lime-400/10"
-                                        }`}
-                                >
-                                    {category.name}
-                                </button>
-                            ))}
+                            {
+                                items
+                            }
 
                         </div>
 
@@ -570,7 +568,7 @@ export default function Products() {
 
                             {products.map(
                                 (item, index) => (
-                                    <Link to={`/detail-product/${item?._id}`}  key={item?._id}>
+                                    <Link to={`/detail-product/${item?._id}`} key={item?._id}>
                                         <motion.div
                                             initial={{
                                                 opacity: 0,
@@ -592,37 +590,44 @@ export default function Products() {
                                                 y: -8,
                                             }}
                                             className="
-                                            cursor-pointer
-                                            group
-                                            relative
-                                            overflow-hidden
-                                            bg-[#101720]
-                                            border
-                                            border-white/10
-                                            hover:border-lime-400/40
-                                            transition-colors
-                                            duration-500
-                                        "
+        cursor-pointer
+        group
+        relative
+        overflow-hidden
+        flex
+        flex-col
+        h-full
+        bg-linear-to-br
+        from-[#102B43]
+        via-[#0B2035]
+        to-[#071626]
+        border
+        border-sky-300/10
+        hover:border-[#A7FF21]/50
+        shadow-[0_10px_35px_rgba(0,15,35,0.25)]
+        transition-all
+        duration-500
+    "
                                         >
 
                                             {/* Product Image */}
 
                                             <div
                                                 className="
-                                                relative
-                                                h-72
-                                                overflow-hidden
-                                                bg-[#0b1119]
-                                            "
+            relative
+            h-72
+            shrink-0
+            overflow-hidden
+            bg-[#0A1B2B]
+            flex
+            items-center
+            justify-center
+        "
                                             >
 
                                                 <motion.img
-                                                    src={
-                                                        resolveMediaUrl(item.thumbnail)
-                                                    }
-                                                    alt={
-                                                        item?.name || ""
-                                                    }
+                                                    src={resolveMediaUrl(item.thumbnail)}
+                                                    alt={item?.name || ""}
                                                     whileHover={{
                                                         scale: 1.06,
                                                     }}
@@ -630,75 +635,81 @@ export default function Products() {
                                                         duration: 0.6,
                                                     }}
                                                     className="
-                                                    w-full
-                                                    h-full
-                                                    object-cover
-                                                "
+                w-full
+                h-full
+                object-contain
+                p-5
+                relative
+                z-0
+            "
                                                 />
-
 
                                                 {/* Overlay */}
 
                                                 <div
                                                     className="
-                                                    absolute
-                                                    inset-0
-                                                    bg-linear-to-t
-                                                    from-[#101720]
-                                                    via-transparent
-                                                    to-transparent
-                                                "
+                absolute
+                inset-0
+                pointer-events-none
+                bg-linear-to-t
+                from-[#071626]/80
+                via-transparent
+                to-transparent
+            "
                                                 />
-
 
                                                 {/* Category */}
 
-                                                {(item?.category?.name ||
-                                                    item?.category) && (
-
-                                                        <span
-                                                            className="
-                                                        absolute
-                                                        top-5
-                                                        right-5
-                                                        px-3
-                                                        py-1.5
-                                                        bg-black/60
-                                                        backdrop-blur-md
-                                                        border
-                                                        border-white/10
-                                                        text-[10px]
-                                                        text-lime-400
-                                                    "
-                                                        >
-                                                            {item?.category?.name ||
-                                                                item?.category}
-                                                        </span>
-
-                                                    )}
+                                                {(item?.category?.name || item?.category) && (
+                                                    <span
+                                                        className="
+                    absolute
+                    top-5
+                    right-5
+                    z-10
+                    px-3
+                    py-1.5
+                    bg-[#061B32]/85
+                    backdrop-blur-md
+                    border
+                    border-sky-300/20
+                    text-[10px]
+                    text-[#A7FF21]
+                "
+                                                    >
+                                                        {item?.category?.name || item?.category}
+                                                    </span>
+                                                )}
 
                                             </div>
 
 
                                             {/* Content */}
 
-                                            <div className="p-6">
-
-
-
+                                            <div
+                                                className="
+            p-6
+            flex
+            flex-col
+            flex-1
+        "
+                                            >
 
                                                 {/* Name */}
 
                                                 <h2
                                                     className="
-                                                    text-xl
-                                                    font-semibold
-                                                    leading-tight
-                                                    mb-4
-                                                    group-hover:text-lime-400
-                                                    transition-colors
-                                                    duration-300
-                                                "
+                text-xl
+                font-semibold
+                leading-tight
+                mb-4
+                min-h-[3.5rem]
+                line-clamp-2
+                text-white
+                group-hover:text-[#A7FF21]
+                transition-colors
+                duration-300
+            "
                                                 >
                                                     {item?.name}
                                                 </h2>
@@ -708,15 +719,16 @@ export default function Products() {
 
                                                 <p
                                                     className="
-                                                    text-sm
-                                                    text-white/50
-                                                    leading-7
-                                                    min-h-14
-                                                    mb-6
-                                                "
+                text-sm
+                text-sky-100/55
+                leading-7
+                h-[5.25rem]
+                line-clamp-3
+                overflow-hidden
+                mb-6
+            "
                                                 >
-                                                    {item?.shortDescription ||
-                                                        item?.description}
+                                                    {item?.shortDescription || item?.description}
                                                 </p>
 
 
@@ -727,20 +739,19 @@ export default function Products() {
                                                         x: 5,
                                                     }}
                                                     className="
-                                                    flex
-                                                    items-center
-                                                    gap-2
-                                                    text-xs
-                                                    font-semibold
-                                                    text-lime-400
-                                                    cursor-pointer
-                                                    w-fit
-                                                "
+                mt-auto
+                flex
+                items-center
+                gap-2
+                text-xs
+                font-semibold
+                text-[#A7FF21]
+                cursor-pointer
+                w-fit
+            "
                                                 >
                                                     <FiArrowUpRight />
                                                     {t('product.viewDetails')}
-
-
                                                 </motion.div>
 
                                             </div>

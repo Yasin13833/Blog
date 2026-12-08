@@ -68,140 +68,128 @@ export default function Categories() {
   const item = categories.map((item) => (
 
     <Link to={`/detail-categories/${item._id}`}>
+
       <article
         key={item._id}
         className="
-                  group
-                  relative
-                  overflow-hidden
-                  rounded-2xl
-                  border
-                  border-white/[0.08]
-                  bg-[#101720]
-                  cursor-pointer
-                "
+        group
+        relative
+        overflow-hidden
+        rounded-2xl
+        border
+        border-sky-300/10
+        bg-linear-to-br
+        from-[#102B43]
+        via-[#0B2035]
+        to-[#071626]
+        cursor-pointer
+        transition-all
+        duration-500
+        hover:border-sky-300/30
+        hover:shadow-[0_15px_40px_rgba(0,20,45,0.35)]
+    "
       >
-
-        {/* =========================================
-                    IMAGE
-                ========================================= */}
+        {/* IMAGE */}
 
         <div
           className="
-                    relative
-                    h-56
-                    overflow-hidden
-                  "
+            relative
+            h-48
+            overflow-hidden
+            bg-[#0A1B2B]
+        "
         >
-
           <img
             src={resolveMediaUrl(item.image)}
             alt={item.name}
             loading="lazy"
             decoding="async"
-
             className="
-                      w-full
-                      h-full
-                      object-cover
-                      transition-transform
-                      duration-700
-                      ease-out
-                      group-hover:scale-105
-                    "
+                w-full
+                h-full
+                object-contain
+                transition-transform
+                duration-700
+                ease-out
+                group-hover:scale-105
+            "
           />
-
 
           {/* Dark Gradient */}
 
           <div
             className="
-                      absolute
-                      inset-0
-                      bg-gradient-to-t
-                      from-[#101720]
-                      via-black/10
-                      to-transparent
-                    "
+                absolute
+                inset-0
+                bg-linear-to-t
+                from-[#071626]
+                via-[#071626]/15
+                to-transparent
+            "
           />
-
 
           {/* Featured */}
 
           {item.isFeatured && (
-
             <div
               className="
-                        absolute
-                        top-4
-                        left-4
-                        flex
-                        items-center
-                        gap-1.5
-                        px-2.5
-                        py-1.5
-                        rounded-full
-                        bg-black/40
-                        backdrop-blur-md
-                        border
-                        border-white/10
-                        text-[10px]
-                        text-lime-300
-                      "
+                    absolute
+                    top-4
+                    left-4
+                    flex
+                    items-center
+                    gap-1.5
+                    px-2.5
+                    py-1.5
+                    rounded-full
+                    bg-[#061B32]/85
+                    backdrop-blur-md
+                    border
+                    border-sky-300/20
+                    text-[10px]
+                    text-[#A7FF21]
+                "
             >
-
               <FiStar />
-
               {t("categoriesPage.card.featured")}
-
             </div>
-
           )}
-
 
           {/* Icon */}
 
           {item.icon && (
-
             <div
               className="
-                        absolute
-                        bottom-4
-                        left-4
-                        w-11
-                        h-11
-                        rounded-xl
-                        overflow-hidden
-                        border
-                        border-white/20
-                        bg-black/40
-                        backdrop-blur-md
-                        shadow-lg
-                      "
+                    absolute
+                    bottom-4
+                    left-4
+                    w-10
+                    h-10
+                    rounded-xl
+                    overflow-hidden
+                    border
+                    border-sky-300/20
+                    bg-[#061B32]/85
+                    backdrop-blur-md
+                    shadow-lg
+                "
             >
-
               <img
                 src={resolveMediaUrl(item.icon)}
                 alt=""
                 loading="lazy"
                 decoding="async"
                 className="
-                          w-full
-                          h-full
-                          object-cover
-                        "
+                        w-full
+                        h-full
+                        object-cover
+                    "
               />
-
             </div>
-
           )}
-
         </div>
 
-
-        {/* =========================================
-                    CONTENT
-                ========================================= */}
+        {/* CONTENT */}
 
         <div className="p-5">
 
@@ -209,148 +197,135 @@ export default function Categories() {
 
           <div
             className="
-                      flex
-                      items-start
-                      justify-between
-                      gap-4
-                    "
+                flex
+                items-start
+                justify-between
+                gap-4
+            "
           >
-
             <h3
               className="
-                        text-base
-                        sm:text-lg
-                        font-semibold
-                        leading-6
-                        transition-colors
-                        duration-300
-                        group-hover:text-lime-400
-                      "
+                    text-base
+                    sm:text-lg
+                    font-semibold
+                    leading-6
+                    text-white
+                    transition-colors
+                    duration-300
+                    group-hover:text-sky-300
+                "
             >
-
               {item.name}
-
             </h3>
-
 
             <div
               className="
-                        shrink-0
-                        w-9
-                        h-9
-                        rounded-full
-                        border
-                        border-white/10
-                        flex
-                        items-center
-                        justify-center
-                        text-white/40
-                        transition-all
-                        duration-300
-                        group-hover:bg-lime-400
-                        group-hover:text-[#080d14]
-                        group-hover:border-lime-400
-                      "
+                    shrink-0
+                    w-9
+                    h-9
+                    rounded-full
+                    border
+                    border-sky-300/15
+                    flex
+                    items-center
+                    justify-center
+                    text-sky-100/40
+                    transition-all
+                    duration-300
+                    group-hover:bg-sky-400
+                    group-hover:text-[#061B32]
+                    group-hover:border-sky-400
+                "
             >
-
               <FiArrowUpRight />
-
             </div>
-
           </div>
-
 
           {/* Description */}
 
           <p
             className="
-                      mt-3
-                      text-xs
-                      sm:text-sm
-                      leading-6
-                      text-white/40
-                      line-clamp-3
-                    "
+                mt-3
+                text-xs
+                sm:text-sm
+                leading-6
+                text-sky-100/50
+                line-clamp-3
+            "
           >
-
             {item.description}
-
           </p>
-
 
           {/* Bottom */}
 
           <div
             className="
-                      mt-5
-                      pt-4
-                      border-t
-                      border-white/[0.06]
-                      flex
-                      items-center
-                      justify-between
-                    "
+                mt-5
+                pt-4
+                border-t
+                border-sky-300/10
+                flex
+                items-center
+                justify-between
+            "
           >
-
             <span
               className="
-                        text-[10px]
-                        uppercase
-                        tracking-widest
-                        text-white/25
-                      "
+                    text-[10px]
+                    uppercase
+                    tracking-widest
+                    text-sky-100/30
+                "
             >
-
               {t("categoriesPage.card.explore")}
-
             </span>
-
 
             <FiChevronRight
               className="
-                        text-white/30
-                        transition-transform
-                        duration-300
-                        group-hover:translate-x-1
-                        group-hover:text-lime-400
-                      "
+                    text-sky-100/40
+                    transition-all
+                    duration-300
+                    group-hover:translate-x-1
+                    group-hover:text-sky-300
+                "
             />
-
           </div>
-
         </div>
 
-
-        {/* =========================================
-                    HOVER GLOW
-                ========================================= */}
+        {/* HOVER GLOW */}
 
         <div
           className="
-                    pointer-events-none
-                    absolute
-                    -bottom-20
-                    -right-20
-                    w-40
-                    h-40
-                    rounded-full
-                    bg-lime-400/10
-                    blur-3xl
-                    opacity-0
-                    group-hover:opacity-100
-                    transition-opacity
-                    duration-500
-                  "
+            pointer-events-none
+            absolute
+            -bottom-20
+            -right-20
+            w-40
+            h-40
+            rounded-full
+            bg-sky-400/10
+            blur-3xl
+            opacity-0
+            group-hover:opacity-100
+            transition-opacity
+            duration-500
+        "
         />
-
       </article>
+
     </Link>
 
   ))
 
   return (
-    <main className="min-h-screen bg-[#080d14] text-white">
-
+    <main className="
+    min-h-screen
+    bg-linear-to-br
+    from-[#0B2945]
+    via-[#071A2D]
+    to-[#050F1B]
+    text-white
+">
 
 
       <title>{t('seo.categories.title')}</title>
