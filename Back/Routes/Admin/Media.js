@@ -1,6 +1,7 @@
 import express from "express";
 import { removeMedia, uploadDocument, uploadImage, uploadImages } from "../../Controllers/MediaCn.js";
 import { documentUpload, imageUpload } from "../../Utils/Upload.js";
+import { convertToWebp } from "../../Middleware/convertToWebp.js";
 
 /**
  * @swagger
@@ -72,8 +73,8 @@ import { documentUpload, imageUpload } from "../../Utils/Upload.js";
  *       409: { description: Media is still in use by catalog content }
  */
 const router = express.Router();
-router.post("/image", imageUpload.single("file"), uploadImage);
-router.post("/images", imageUpload.array("files", 10), uploadImages);
+router.post("/image", imageUpload.single("file"), convertToWebp, uploadImage);
+router.post("/images", imageUpload.array("files", 10), convertToWebp, uploadImages);
 router.post("/document", documentUpload.single("file"), uploadDocument);
 router.delete("/:filename", removeMedia);
 export default router;
