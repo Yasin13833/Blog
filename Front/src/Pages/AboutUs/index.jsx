@@ -786,13 +786,13 @@ export default function AboutUs() {
 
           <div className="relative min-h-[280px] overflow-hidden border border-[#263c4e]">
 
-            <img
+            {/* <img
               src="/img.png"
               alt={t("about.stats.title")}
               className="absolute inset-0 h-full w-full object-cover"
               loading="lazy"
               decoding="async"
-            />
+            /> */}
 
             <div className="absolute inset-0 bg-gradient-to-t from-[#031321] via-[#031321]/75 to-transparent" />
 
