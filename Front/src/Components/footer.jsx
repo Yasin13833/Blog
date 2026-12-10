@@ -151,7 +151,7 @@ export default function Footer() {
 
             <div className="flex flex-col gap-4 items-center">
 
-              {footer.products.map((item, index) => (
+              {footer.products?.map((item, index) => (
 
                 <Link to={item.link}>
                   <motion.div
@@ -211,7 +211,7 @@ export default function Footer() {
 
             <div className="flex flex-col gap-4 justify-center items-center">
 
-              {footer.company.map((item, index) => (
+              {footer.company?.map((item, index) => (
 
                 <Link to={item.link} key={index}>
                   <motion.div

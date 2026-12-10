@@ -11,7 +11,7 @@
     "title": "Tell Us",
     "titleHighlight": "How We Can Help You.",
     "description": "Send us your questions and we will get back to you as soon as possible.",
-    "imageAlt": "Contact the AgriFlow team for support and consultation",
+    "imageAlt": "Contact the ServatAfrinanAb team for support and consultation",
     "form": {
       "title": "Send a Message",
       "description": "Please fill in the required information so we can respond to you more quickly.",
@@ -56,11 +56,11 @@
       "items": [
         {
           "question": "How do I choose the right pipe size?",
-          "answer": "Choosing the right pipe size depends on several factors, including the type of irrigation system, water flow rate, required pressure, and pipeline length. For more accurate guidance, send your project specifications to the AgriFlow team."
+          "answer": "Choosing the right pipe size depends on several factors, including the type of irrigation system, water flow rate, required pressure, and pipeline length. For more accurate guidance, send your project specifications to the ServatAfrinanAb team."
         },
         {
           "question": "Do you provide services for farms and agricultural sites?",
-          "answer": "AgriFlow specializes in providing products and equipment for irrigation systems and agricultural applications. Contact our team to learn more about the products and services available for your project."
+          "answer": "ServatAfrinanAb specializes in providing products and equipment for irrigation systems and agricultural applications. Contact our team to learn more about the products and services available for your project."
         },
         {
           "question": "Can I request a price quotation for a project?",
@@ -68,7 +68,7 @@
         },
         {
           "question": "Do you provide installation support?",
-          "answer": "To learn more about technical guidance and equipment installation support, contact the AgriFlow team. We will provide the relevant information based on your products and project requirements."
+          "answer": "To learn more about technical guidance and equipment installation support, contact the ServatAfrinanAb team. We will provide the relevant information based on your products and project requirements."
         }
       ]
     }

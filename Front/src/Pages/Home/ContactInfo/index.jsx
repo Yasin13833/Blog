@@ -341,7 +341,8 @@ py-16
                                 cursor-pointer
                             "
                         >
-                            <div className="min-w-0 flex items-center gap-3 sm:gap-4">
+                            <a href="https://nshn.ir/7b1dsCWJjgsE"
+                                className="min-w-0 flex items-center gap-3 sm:gap-4">
                                 <div
                                     className="
                                         shrink-0
@@ -383,7 +384,7 @@ py-16
                                         {contactInfo.addressValue}
                                     </p>
                                 </div>
-                            </div>
+                            </a>
 
                             <FiArrowUpRight
                                 className="
