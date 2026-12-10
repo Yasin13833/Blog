@@ -1,9 +1,6 @@
-
 User-agent: *
-
 Allow: /
+Disallow: /api/
+Disallow: /api-docs
 
-Disallow: /dashboard/
-Disallow: /admin/
-
-Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+Sitemap: https://servatafrinanab.com/sitemap.xml

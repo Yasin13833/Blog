@@ -6,6 +6,11 @@
 # Public website (HTTP/1.1, HTTP/2, HTTP/3 + automatic HTTPS)
 {$SITE_DOMAIN} {
 	encode zstd gzip
+
+	# API docs stay on the admin domain only.
+	@docs path /api-docs*
+	respond @docs 404
+
 	reverse_proxy front:80
 	header {
 		-Server
