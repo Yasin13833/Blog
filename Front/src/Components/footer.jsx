@@ -97,7 +97,7 @@ export default function Footer() {
                 leading-4
                 tracking-wide
               ">
-               <span>{footer.logoText}</span>
+                <span>{footer.logoText}</span>
               </div>
 
             </div>
@@ -153,9 +153,8 @@ export default function Footer() {
 
               {footer.products?.map((item, index) => (
 
-                <Link to={item.link}>
+                <Link to={item.link} key={index}>
                   <motion.div
-                    key={index}
                     href="#"
                     whileHover={{ x: 5 }}
                     className="
@@ -237,7 +236,7 @@ export default function Footer() {
           </motion.div>
 
 
-      
+
 
 
           {/* Contact Button */}

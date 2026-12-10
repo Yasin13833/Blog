@@ -246,7 +246,7 @@ export default function Navbar() {
               w-max              
             "
           >
-            {Object.keys(navbar).map((item, index) => (
+            {Object.keys(navbar)?.map((item, index) => (
               <NavLink
                 key={index}
                 className={({ isActive }) => `
@@ -426,7 +426,7 @@ export default function Navbar() {
                 "
                 >
                   <ul className="flex flex-col w-full p-3 gap-1">
-                    {Object.keys(navbar).map((item, index) => (
+                    {Object.keys(navbar)?.map((item, index) => (
                       <NavLink
                         onClick={() => setOpen(prev => !prev)}
                         key={index}
@@ -750,7 +750,7 @@ export default function Navbar() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {searchResult.products.map((item) => (
+                      {searchResult.products?.map((item) => (
                         <div
                           key={item._id}
                           onClick={() => {
@@ -814,7 +814,7 @@ export default function Navbar() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {searchResult.productCategories.map((item) => (
+                      {searchResult.productCategories?.map((item) => (
                         <div
                           key={item._id}
                           onClick={() => {
@@ -870,7 +870,7 @@ export default function Navbar() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {searchResult.brands.map((item) => (
+                      {searchResult.brands?.map((item) => (
                         <div
                           key={item._id}
                           onClick={() => {

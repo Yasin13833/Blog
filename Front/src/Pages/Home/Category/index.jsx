@@ -35,7 +35,6 @@ export default function Category() {
         setLoading(false)
         return;
       }
-      console.log(result)
       setLoading(false)
       setCategories(result?.data || []);
     })();
@@ -47,28 +46,24 @@ export default function Category() {
 
   return (
     <div
-      className="
-        w-full
-        min-h-screen
-bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)]
-        text-white
-
-        px-4
-        py-14
-
-        sm:px-6
-        sm:py-16
-
-        md:px-10
-
-        lg:px-16
-        lg:py-20
-
-        xl:px-20
-
-        flex
-        items-center
-      "
+     className="
+  w-full
+  min-h-screen
+  bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)]
+  text-white
+  px-4
+  py-12
+  min-[480px]:px-6
+  sm:py-14
+  md:px-8
+  md:py-16
+  lg:px-12
+  lg:py-20
+  xl:px-16
+  2xl:px-20
+  flex
+  items-center
+"
     >
       {/* ================= MAIN CONTAINER ================= */}
 
@@ -101,14 +96,12 @@ bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)]
 
         <div
           className="
-            w-full
-            max-w-2xl
-            mb-10
-
-            sm:mb-12
-
-            lg:mb-14
-          "
+  w-full
+  max-w-2xl
+  mb-8
+  sm:mb-10
+  lg:mb-14
+"
         >
           {/* Small Title */}
 
@@ -126,15 +119,18 @@ bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)]
               delay: 0.08,
               ease: "easeOut"
             }}
-            className="
-              text-lime-400
-              text-[9px]
-              sm:text-[10px]
-              md:text-[16px]
-              font-medium
-              tracking-[0.2em]
-              mb-4
-            "
+         className="
+  text-[10px]
+  min-[375px]:text-xs
+  sm:text-sm
+  md:text-base
+  text-lime-400
+  font-medium
+  tracking-[0.15em]
+  sm:tracking-[0.2em]
+  mb-3
+  sm:mb-4
+"
           >
             ○ {category.smallTitle}
           </motion.p>
@@ -142,17 +138,20 @@ bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)]
           {/* Big Title */}
 
           <h2
-            className="
-              text-base
-              leading-normal
-              sm:text-2xl
-              md:text-3xl
-              lg:text-4xl
-              font-semibold
-              max-w-xl
-              mb-4
-              sm:mb-5
-            "
+          className="
+  text-xl
+  min-[375px]:text-2xl
+  sm:text-3xl
+  md:text-4xl
+  lg:text-5xl
+  font-semibold
+  max-w-xl
+  leading-[1.4]
+  sm:leading-tight
+  text-balance
+  mb-3
+  sm:mb-5
+"
           >
             {category.bigTitle}
           </h2>
@@ -160,20 +159,19 @@ bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)]
           {/* Description */}
 
           <p
-            className="
-              text-white/60
-
-              text-[11px]
-              leading-6
-
-              sm:text-xs
-              md:text-sm
-
-              max-w-xl
-
-              mb-5
-              sm:mb-6
-            "
+           className="
+  text-[11px]
+  min-[375px]:text-xs
+  sm:text-sm
+  md:text-base
+  leading-6
+  sm:leading-7
+  text-white/60
+  max-w-xl
+  mb-4
+  sm:mb-6
+  text-pretty
+"
           >
             {category.description}
           </p>
@@ -187,22 +185,19 @@ bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)]
             transition={{
               duration: 0.2,
             }}
-            className="
-              flex
-              items-center
-              gap-2
-              w-fit
-
-              text-lime-400
-
-              text-[9px]
-              sm:text-[10px]
-              md:text-xs
-
-              font-semibold
-              tracking-wider
-              cursor-pointer
-            "
+         className="
+  flex
+  items-center
+  gap-2
+  w-fit
+  text-lime-400
+  text-[10px]
+  sm:text-xs
+  md:text-sm
+  font-semibold
+  tracking-wider
+  cursor-pointer
+"
           >
             <FiArrowRight />
             <span>{category.viewAll}</span>
@@ -227,19 +222,21 @@ bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)]
               },
             },
           }}
-          className="
-            w-full
-            grid
-            grid-cols-1
-            sm:grid-cols-2
-            lg:grid-cols-3
-            xl:grid-cols-4   
-            overflow-hidden
-            gap-5
-          "
+         className="
+  w-full
+  grid
+  grid-cols-1
+  min-[480px]:grid-cols-2
+  lg:grid-cols-3
+  2xl:grid-cols-4
+  gap-3
+  min-[480px]:gap-4
+  lg:gap-5
+  2xl:gap-6
+"
         >
-          {loading ? <HomeCategorySkeleton /> : categories.map((item, index) => (
-            <Link to={`detail-categories/${item._id}`}>
+          {loading ? <HomeCategorySkeleton /> : categories?.map((item, index) => (
+            <Link to={`detail-categories/${item._id}`} key={index}>
               <motion.div
                 key={item._id}
                 variants={{
@@ -265,23 +262,27 @@ bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)]
                     duration: 0.2,
                   },
                 }}
-                className="
-                group
-                h-full
-                p-4
-                sm:p-5
-                lg:p-6
-                border
-                border-white/15
-                cursor-pointer
-                transition-colors
-                duration-300
-                relative
-                overflow-hidden
-                flex
-                flex-col
-                rounded-2xl
-              "
+               className="
+  group
+  h-full
+  min-w-0
+  p-3
+  min-[375px]:p-4
+  sm:p-5
+  lg:p-5
+  2xl:p-6
+  border
+  border-white/15
+  cursor-pointer
+  transition-colors
+  duration-300
+  relative
+  overflow-hidden
+  flex
+  flex-col
+  rounded-xl
+  sm:rounded-2xl
+"
               >
                 {/* ================= IMAGE ================= */}
 

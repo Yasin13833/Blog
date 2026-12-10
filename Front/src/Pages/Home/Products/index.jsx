@@ -20,7 +20,6 @@ export default function Products() {
   useEffect(() => {
     (async () => {
       const result = await fetchData(`/public/products?lang=${langue}`)
-      console.log(result)
       if (!result.success) {
         Notify('error', 'خطا در بارگزاری محصولات')
       }
@@ -80,13 +79,18 @@ export default function Products() {
 
           <Link to={`detail-product/${e._id}`}>
             {/* Image */}
-            <div className="  relative
-  h-56
-  sm:h-64
+            <div className="
+  relative
+  h-48
+  min-[375px]:h-52
+  sm:h-60
+  md:h-64
   lg:h-72
+  xl:h-76
   shrink-0
   overflow-hidden
-  bg-[#0A1B2B]">
+  bg-[#0A1B2B]
+">
 
               <motion.img
                 src={resolveMediaUrl(e.thumbnail)}
@@ -94,17 +98,18 @@ export default function Products() {
                 decoding='async'
                 alt={e.name}
                 className="
-    absolute
-    inset-0
-    w-full
-    h-full
-    object-center
-    select-none
-    transition-transform
-    duration-700
-    ease-out
-    group-hover:scale-105
-  "
+  absolute
+  inset-0
+  w-full
+  h-full
+  object-cover
+  object-center
+  select-none
+  transition-transform
+  duration-700
+  ease-out
+  group-hover:scale-105
+"
                 initial={{
                   scale: 1.08
                 }}
@@ -154,7 +159,16 @@ export default function Products() {
             </div>
 
             {/* Content */}
-            <div className="text-container p-6">
+            <div className="
+  text-container
+  flex
+  flex-col
+  flex-1
+  p-4
+  min-[375px]:p-5
+  sm:p-5
+  lg:p-6
+">
 
               {/* Small title */}
               <motion.p
@@ -199,12 +213,14 @@ export default function Products() {
                   delay: 0.4 + index * 0.15
                 }}
                 className="
-              text-xl
-              sm:text-2xl
-              font-semibold
-              mb-3
-              leading-tight
-            "
+  text-lg
+  min-[375px]:text-xl
+  sm:text-2xl
+  font-semibold
+  mb-3
+  leading-snug
+  break-words
+"
               >
                 {e.name}
               </motion.h3>
@@ -225,13 +241,17 @@ export default function Products() {
                   delay: 0.5 + index * 0.15
                 }}
                 className="
-              text-sm
-              leading-7
-              text-white/50
-              mb-6
-              max-w-95
-              truncate
-            "
+  text-xs
+  sm:text-sm
+  leading-6
+  sm:leading-7
+  text-white/50
+  mb-5
+  sm:mb-6
+  max-w-full
+  line-clamp-2
+  break-words
+"
               >
                 {e.shortDescription}
               </motion.p>
@@ -251,35 +271,48 @@ export default function Products() {
                   duration: 0.2,
                   delay: 0.6 + index * 0.15
                 }}
-                className="flex flex-wrap gap-2"
+                className="
+  flex
+  flex-wrap
+  gap-2
+  mt-auto
+"
               >
 
                 <div
                   className="
-                px-3
-                py-1
-                rounded-full
-                bg-white/5
-                border
-                border-white/10
-                text-xs
-                text-white/60
-              "
+  max-w-full
+  px-2.5
+  sm:px-3
+  py-1
+  rounded-full
+  bg-white/5
+  border
+  border-white/10
+  text-[10px]
+  sm:text-xs
+  text-white/60
+  break-words
+"
                 >
                   {e.sku}
                 </div>
 
                 <div
                   className="
-                px-3
-                py-1
-                rounded-full
-                bg-white/5
-                border
-                border-white/10
-                text-xs
-                text-white/60
-              "
+  max-w-full
+  px-2.5
+  sm:px-3
+  py-1
+  rounded-full
+  bg-white/5
+  border
+  border-white/10
+  text-[10px]
+  sm:text-xs
+  text-white/60
+  break-words
+"
                 >
                   {e.brandId?.name}
                 </div>
@@ -293,7 +326,21 @@ export default function Products() {
     )
   })
   return (
-    <section className="w-full min-h-screen bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)] text-white px-6 py-16 sm:px-10 lg:px-20"
+    <section className="
+  w-full
+  min-h-screen
+  bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)]
+  text-white
+  px-4
+  sm:px-6
+  md:px-10
+  lg:px-14
+  xl:px-16
+  2xl:px-20
+  py-12
+  sm:py-14
+  lg:py-16
+"
       aria-labelledby="products-heading"
     >
 
@@ -313,7 +360,16 @@ export default function Products() {
             }
           }
         }}
-        className="flex flex-col gap-5 mb-12"
+        className="
+  flex
+  flex-col
+  gap-4
+  sm:gap-5
+  mb-8
+  sm:mb-10
+  lg:mb-12
+  max-w-7xl
+"
       >
 
         {/* Small Title */}
@@ -333,12 +389,13 @@ export default function Products() {
             }
           }}
           className="
-      text-lime-400
-      text-sm
-      sm:text-base
-      font-medium
-      tracking-wide
-    "
+  text-xs
+  min-[375px]:text-sm
+  sm:text-base
+  text-lime-400
+  font-medium
+  tracking-wide
+"
         >
           ○ {product.smallTitle}
         </motion.p>
@@ -362,13 +419,17 @@ export default function Products() {
             }
           }}
           className="
-      text-3xl
-      sm:text-4xl
-      lg:text-5xl
-      font-semibold
-      max-w-xl
-      leading-tight
-    "
+  text-2xl
+  min-[375px]:text-3xl
+  sm:text-4xl
+  lg:text-5xl
+  xl:text-6xl
+  font-semibold
+  max-w-xl
+  leading-[1.3]
+  sm:leading-tight
+  text-balance
+"
         >
           {product.bigTitle}
         </motion.h2>
