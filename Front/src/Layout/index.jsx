@@ -1,6 +1,6 @@
 import React from 'react'
-import Navbar from '../Components/Navbar'
-import Footer from '../Components/Footer'
+import Navbar from '../Components/navbar'
+import Footer from '../Components/footer'
 import { Outlet } from 'react-router-dom'
 import ScrollToTop from '../Components/ScrollTop'
 export default function Layout() {

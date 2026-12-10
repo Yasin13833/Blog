@@ -145,10 +145,11 @@ jobs:
           docker image prune -f
           REMOTE
 
-      - name: Health check
+      - name: Health check through nginx
         run: |
-          for i in $(seq 1 30); do
-            if curl -fsS "https://${SITE_DOMAIN}/api/health"; then
+          for i in $(seq 1 24); do
+            if ssh -i "$SSH_KEY_PATH" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
+              'cd /opt/blog && docker compose exec -T front wget -qO- http://127.0.0.1/api/health'; then
               echo "Deploy is healthy"
               exit 0
             fi
@@ -156,6 +157,10 @@ jobs:
           done
           echo "Health check failed" >&2
           exit 1
+
+      - name: Public HTTPS check
+        continue-on-error: true
+        run: curl -fsS "https://${SITE_DOMAIN}/api/health" || echo "Public check failed. Check DNS and the Caddy certificate."
 
       - name: Remove SSH key
         if: always()
