@@ -32,14 +32,11 @@ cd "$APP_DIR" || exit 1
   docker compose pull --quiet
   docker compose up -d --remove-orphans
 
-  # Caddy reads its config once at start, so a new Caddyfile needs a reload.
+  # Caddy reads its config once at start and its admin API is off, so a new
+  # Caddyfile needs a restart.
   if [ "$caddy_changed" = 1 ]; then
-    if docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile; then
-      echo "caddy reloaded"
-    else
-      echo "caddy reload failed, restarting"
-      docker compose restart caddy
-    fi
+    docker compose restart caddy
+    echo "caddy restarted for the new config"
   fi
   docker image prune -f >/dev/null
   docker compose ps --format 'table {{.Service}}\t{{.Status}}'
