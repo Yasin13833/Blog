@@ -88,8 +88,15 @@ export default function Contact() {
       {/* Contact Section */}
       <section
         aria-labelledby="contact-form-heading"
-        className="bg-[#07111c] px-5 py-20 text-white"
-      >
+        className="
+    bg-linear-to-br
+    from-[#0A223A]
+    via-[#071A2D]
+    to-[#050F1B]
+    px-5
+    py-20
+    text-white
+"      >
         <div className="mx-auto max-w-[1100px]">
 
           <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">

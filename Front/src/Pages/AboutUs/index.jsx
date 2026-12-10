@@ -1,7 +1,3 @@
-
-
-
-
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from 'motion/react'
@@ -222,7 +218,15 @@ export default function AboutUs() {
       {/* =====================================
           HERO SECTION
       ====================================== */}
-      <section className="border-b border-[#203445] py-8">
+      <section className="
+    border-b
+    border-[#203445]
+    py-8
+    bg-linear-to-br
+    from-[#0B2945]
+    via-[#081F35]
+    to-[#050F1B]
+">
         <div className="mx-auto flex w-full max-w-350 flex-col items-center justify-center gap-10 px-6 sm:px-10 lg:gap-15 lg:px-20 lg:py-13 xl:flex-row xl:gap-10">
 
           {/* HERO TEXT */}
@@ -323,7 +327,14 @@ export default function AboutUs() {
 
 
 
-      <section className="border-b border-[#203445]">
+      <section className="
+    border-b
+    border-[#203445]
+    bg-linear-to-br
+    from-[#0A223A]
+    via-[#071A2D]
+    to-[#050F1B]
+">
         <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center justify-evenly gap-10 px-6 py-10 sm:px-10 xl:flex-row-reverse lg:gap-10 lg:px-20">
 
           {/* STORY TEXT */}
@@ -508,8 +519,14 @@ export default function AboutUs() {
 
 
 
-      <section className="border-b border-[#203445]">
-        <div className="mx-auto max-w-[1400px] px-6 py-12 sm:px-10 lg:px-16">
+      <section className="
+    border-b
+    border-[#203445]
+    bg-linear-to-br
+    from-[#0B2945]
+    via-[#071A2D]
+    to-[#050F1B]
+">        <div className="mx-auto max-w-[1400px] px-6 py-12 sm:px-10 lg:px-16">
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
 
@@ -720,7 +737,7 @@ export default function AboutUs() {
             </motion.div>
             {/* PARTNERSHIP */}
             <motion.div
-            viewport={{ once: true }}
+              viewport={{ once: true }}
               variants={{
                 hidden: {
                   opacity: 0,
@@ -757,8 +774,14 @@ export default function AboutUs() {
         </div>
       </section>
 
-      <section className="border-b border-[#203445]">
-
+      <section className="
+    border-b
+    border-[#203445]
+    bg-linear-to-br
+    from-[#0C263F]
+    via-[#081B2E]
+    to-[#061321]
+">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-4 px-6 py-6 sm:px-10 lg:grid-cols-2 lg:px-16">
 
           <div className="relative min-h-[280px] overflow-hidden border border-[#263c4e]">

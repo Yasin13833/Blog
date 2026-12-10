@@ -241,57 +241,17 @@ export default function ProductDetail() {
 
             <section
                 className="
-                    relative
-                    min-h-screen
-                    flex
-                    items-center
-                    overflow-hidden
-                "
+    relative
+    min-h-screen
+    flex
+    items-center
+    overflow-hidden
+    bg-linear-to-br
+    from-[#0B2945]
+    via-[#081F35]
+    to-[#050F1B]
+"
             >
-                {/* Background */}
-
-                <div
-                    className="
-                        absolute
-                        inset-0
-                        bg-linear-to-br
-                        from-[#101c2d]
-                        via-[#080d14]
-                        to-[#080d14]
-                    "
-                />
-
-                {/* Main Glow */}
-
-                <div
-                    className="
-                        absolute
-                        w-125
-                        h-125
-                        rounded-full
-                        bg-lime-400/10
-                        blur-[150px]
-                        -left-40
-                        top-1/2
-                        -translate-y-1/2
-                    "
-                />
-
-                {/* Small Glow */}
-
-                <div
-                    className="
-                        absolute
-                        w-80
-                        h-80
-                        rounded-full
-                        bg-lime-400/5
-                        blur-[120px]
-                        right-20
-                        top-20
-                    "
-                />
-
                 <div
                     className="
                         relative
@@ -341,19 +301,22 @@ export default function ProductDetail() {
 
                             <div
                                 className="
-                                    relative
-                                    aspect-square
-                                    rounded-[2rem]
-                                    overflow-hidden
-                                    bg-[#101720]
-                                    border
-                                    border-white/10
-                                    shadow-[0_30px_100px_rgba(0,0,0,0.4)]
-                                    md:w-full
-                                    md:h-100
-                                    sm:w-full
-                                    sm:h-80
-                                "
+    relative
+    aspect-square
+    rounded-[2rem]
+    overflow-hidden
+    bg-linear-to-br
+    from-[#123B5A]
+    via-[#0B2945]
+    to-[#071626]
+    border
+    border-sky-300/15
+    shadow-[0_30px_100px_rgba(0,15,35,0.4)]
+    md:w-full
+    md:h-100
+    sm:w-full
+    sm:h-80
+"
                             >
                                 {/* Image Glow */}
 
@@ -800,91 +763,7 @@ export default function ProductDetail() {
                 </section>
             )}
 
-            {/* =================================================
-                PRODUCT INFORMATION
-            ================================================= */}
 
-            <section
-                className="
-                    border
-                    border-white/10
-                    bg-[#0b1119]
-                "
-            >
-                <div
-                    className="
-                        max-w-7xl
-                        mx-auto
-                        px-6
-                        sm:px-10
-                        lg:px-16
-                        py-10
-                    "
-                >
-                    <div
-                        className="
-                            flex
-                            flex-col
-                            justify-center
-                            items-center
-                            gap-10
-                        "
-                    >
-                        <div className="flex flex-col items-center">
-                            <p
-                                className="
-                                    text-xs
-                                    text-lime-400
-                                    tracking-[0.2em]
-                                    mb-4
-                                "
-                            >
-                                {t("detailProduct.informationLabel")}
-                            </p>
-
-                            <h2
-                                className="
-                                    text-2xl
-                                    sm:text-3xl
-                                    font-semibold
-                                "
-                            >
-                                {t("detailProduct.informationTitle")}
-                            </h2>
-                        </div>
-
-                        <div
-                            className="
-                                flex
-                                flex-wrap
-                                gap-3
-                            "
-                        >
-                            {product.sku && (
-                                <InfoTag>
-                                    SKU: {product.sku}
-                                </InfoTag>
-                            )}
-
-                            {product.model && (
-                                <InfoTag>
-                                    {t("detailProduct.model")}: {product.model}
-                                </InfoTag>
-                            )}
-
-                            {product._id && (
-                                <InfoTag>
-                                    ID: {product._id.slice(-8)}
-                                </InfoTag>
-                            )}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* =================================================
-                CATEGORY DESCRIPTION
-            ================================================= */}
 
 
 
@@ -895,13 +774,15 @@ export default function ProductDetail() {
             {relatedProducts.length > 0 && (
                 <section
                     className="
-                        max-w-7xl
-                        mx-auto
-                        px-6
-                        sm:px-10
-                        lg:px-16
-                        py-24
-                    "
+    px-6
+    sm:px-10
+    lg:px-30
+    py-24
+    bg-linear-to-br
+    from-[#0A223A]
+    via-[#071A2D]
+    to-[#050F1B]
+"
                 >
                     <SectionTitle
                         eyebrow={t("detailProduct.relatedLabel")}
@@ -915,6 +796,7 @@ export default function ProductDetail() {
                             sm:grid-cols-2
                             lg:grid-cols-3
                             gap-6
+                            
                         "
                     >
                         {relatedProducts.map((item, index) => (
@@ -940,27 +822,33 @@ export default function ProductDetail() {
                                         y: -8,
                                     }}
                                     className="
-                                group
-                                cursor-pointer
-                                rounded-2xl
-                                overflow-hidden
-                                bg-[#101720]
-                                border
-                                border-white/10
-                                hover:border-lime-400/30
-                                    transition-all
-                                    duration-500
-                                "
+    group
+    cursor-pointer
+    rounded-2xl
+    overflow-hidden
+    bg-linear-to-br
+    from-[#102B43]
+    via-[#0B2035]
+    to-[#071626]
+    border
+    border-sky-300/10
+    hover:border-sky-300/30
+    transition-all
+    duration-500
+"
                                 >
                                     {/* Image */}
 
                                     <div
                                         className="
-                                        relative
-                                        h-64
-                                        bg-[#0d141d]
-                                        overflow-hidden
-                                    "
+    relative
+    h-64
+    bg-linear-to-br
+    from-[#0D2942]
+    via-[#091F34]
+    to-[#071626]
+    overflow-hidden
+"
                                     >
                                         <div
                                             className="
