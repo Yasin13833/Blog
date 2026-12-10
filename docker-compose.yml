@@ -1,0 +1,104 @@
+name: blog
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-app: &default-app
+  restart: unless-stopped
+  networks:
+    - internal
+  logging: *default-logging
+
+services:
+  mongo:
+    image: mongo:7
+    <<: *default-app
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  api:
+    <<: *default-app
+    image: ${REGISTRY:-ghcr.io}/${GHCR_OWNER:-yasin13833}/blog-api:${IMAGE_TAG:-latest}
+    build:
+      context: ./Back
+    init: true
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "5000"
+      DATA_BASE: mongodb://mongo:27017/blog
+    volumes:
+      - uploads:/app/Public
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  front:
+    <<: *default-app
+    image: ${REGISTRY:-ghcr.io}/${GHCR_OWNER:-yasin13833}/blog-front:${IMAGE_TAG:-latest}
+    build:
+      context: ./Front
+      args:
+        VITE_BASE_API: /api
+    depends_on:
+      api:
+        condition: service_started
+
+  dashboard:
+    <<: *default-app
+    image: ${REGISTRY:-ghcr.io}/${GHCR_OWNER:-yasin13833}/blog-dashboard:${IMAGE_TAG:-latest}
+    build:
+      context: ./Dashboard
+      args:
+        VITE_BASE_API: /api
+    depends_on:
+      api:
+        condition: service_started
+
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    networks:
+      - internal
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    env_file:
+      - .env
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging: *default-logging
+    depends_on:
+      front:
+        condition: service_started
+      dashboard:
+        condition: service_started
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  mongo_data:
+  uploads:
+  caddy_data:
+  caddy_config:

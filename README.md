@@ -68,6 +68,20 @@ Blog/
 
 ---
 
+## 🐳 Deploy with Docker
+
+The project ships with Docker images, a Caddy HTTPS proxy and a GitHub Actions pipeline.
+
+```bash
+cp .env.example .env    # set domains, JWT_SECRET and the admin password
+docker compose up -d --build
+docker compose exec api node Scripts/seed.js
+```
+
+See [DEPLOY.md](DEPLOY.md) for the full server setup, DNS, GitHub secrets and backup steps.
+
+---
+
 ## ⚙️ Installation & Setup
 
 ### 1. Clone the Repository

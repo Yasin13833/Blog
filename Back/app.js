@@ -28,6 +28,8 @@ export const __dirname = path.dirname(__filename);
 const app = express();
 
 app.disable("x-powered-by");
+// The nginx/Caddy proxy sits in front of the API, so client IPs come from X-Forwarded-For.
+app.set("trust proxy", Number.parseInt(process.env.TRUST_PROXY, 10) || 1);
 app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"));
 app.use(
   cors({
