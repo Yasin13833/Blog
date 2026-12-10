@@ -125,7 +125,15 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "${{ secrets.SSH_KEY }}" > "$SSH_KEY_PATH"
           chmod 600 "$SSH_KEY_PATH"
-          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
+          echo 'Host *' > ~/.ssh/config
+          echo '  StrictHostKeyChecking accept-new' >> ~/.ssh/config
+          echo '  UserKnownHostsFile ~/.ssh/known_hosts' >> ~/.ssh/config
+          echo '  IdentitiesOnly yes' >> ~/.ssh/config
+          echo '  ConnectTimeout 20' >> ~/.ssh/config
+          chmod 600 ~/.ssh/config
+
+      - name: Test the SSH connection
+        run: ssh -i "$SSH_KEY_PATH" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'echo SSH_OK; uname -sr'
 
       - name: Copy compose files to server
         run: |
