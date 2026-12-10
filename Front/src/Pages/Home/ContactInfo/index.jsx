@@ -1,5 +1,5 @@
 import React from "react";
-import img from '../../../assets/image/hero-image.png'
+import img from '../../../assets/image/hero-image.webp'
 import { useTranslation } from "react-i18next";
 
 import {

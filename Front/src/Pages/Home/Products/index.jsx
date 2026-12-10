@@ -20,7 +20,7 @@ export default function Products() {
   useEffect(() => {
     (async () => {
       const result = await fetchData(`/public/products?lang=${langue}`)
-      // console.log(result)
+      console.log(result)
       if (!result.success) {
         Notify('error', 'خطا در بارگزاری محصولات')
       }

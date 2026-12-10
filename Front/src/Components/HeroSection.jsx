@@ -1,238 +1,269 @@
+
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
-import { Link, useNavigate } from "react-router-dom";
-import headerImg from '../assets/image/hero-image.png'
+import { Link } from "react-router-dom";
+import headerImg from "../assets/image/hero-image.webp";
+
 export default function Slider() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
 
     const slider = t("slider", {
         returnObjects: true,
     });
 
+    const isRTL = i18n.dir() === "rtl";
 
     return (
         <section
             className="
                 banner
                 relative
-                w-full
-                h-[60vh]
-                md:h-[80vh]
-                lg:h-[90vh]
-                xl:h-screen
-                overflow-hidden
-                border-b border-white/10
+                isolate
                 flex
+                items-center
+                w-full
+                min-h-[650px]
+                min-h-[calc(100svh-60px)]
+                overflow-hidden
+                bg-[#061B32]
+                border-b border-white/10
+                pt-15
             "
-
         >
-            {/* Soft top fade */}
-            <div
+            {/* Background Image */}
+            <motion.img
+                src={headerImg}
+                alt={slider.title}
+                draggable={false}
+                fetchPriority="high"
+                initial={{ scale: 1.08, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{
+                    duration: 1.4,
+                    ease: "easeOut",
+                }}
                 className="
-        pointer-events-none
-        absolute
-        inset-x-0
-        top-0
-        z-20
-        h-60
-        bg-linear-to-b
-from-[#061B32]/80
-via-[#0B3655]/35
-to-transparent
-        to-transparent
-    "
+                    absolute
+                    inset-0
+                    -z-20
+                    w-full
+                    h-full
+                    object-cover
+                    object-center
+                    select-none
+                    brightness-80
+                "
             />
 
-
-            {/* IMAGE - RIGHT */}
-            <div className="w-7/12 h-full ml-auto">
-                <div
-                    className="
-                        w-full
-                        h-full
-                        overflow-hidden
-                        [&_img]:scale-110
-                        [&_img]:transition-transform
-                        [&_img]:duration-[6000ms]
-                        [&_img]:ease-out
-                    "
-                >
-                    <img
-                        src={headerImg}
-                        alt={slider.title}
-                        draggable={false}
-                        fetchPriority="high"
-                        className="
-                            w-full
-                            h-full
-                            object-cover
-                            select-none
-                            brightness-80
-                        "
-                    />
-                </div>
-            </div>
-
-            {/* CONTENT - LEFT */}
+            {/* Main Overlay */}
             <div
                 className="
+                    absolute
+                    inset-0
+                    -z-10
+                    bg-gradient-to-b
+                    from-[#061B32]/55
+                    via-[#061B32]/35
+                    to-[#061B32]/80
+
+                    lg:bg-gradient-to-r
+                    lg:from-[#061B32]/95
+                    lg:via-[#061B32]/65
+                    lg:to-[#061B32]/10
+                "
+                style={{
+                    backgroundImage: isRTL
+                        ? "linear-gradient(to left, rgba(6,27,50,.95) 0%, rgba(6,27,50,.65) 48%, rgba(6,27,50,.10) 100%)"
+                        : undefined,
+                }}
+            />
+
+            {/* Extra Bottom Overlay */}
+            <div
+                className="
+                    pointer-events-none
+                    absolute
+                    inset-x-0
+                    bottom-0
+                    -z-10
+                    h-40
+                    bg-gradient-to-t
+                    from-[#061B32]/80
+                    to-transparent
+                "
+            />
+
+            {/* Content */}
+            <div
+                className={`
                     relative
                     z-10
-                    w-5/12
-                    h-full
-                    bg-gradient-to-br
-from-[#061B32]
-via-[#0B3655]
-to-[#126078]
-                    text-white
+                    w-full
+                    max-w-[1600px]
+                    mx-auto
                     flex
                     flex-col
                     items-center
-                    justify-center
-                    gap-5
-                    sm:gap-3
-                    md:gap-10
-                    lg:gap-15
-                    xl:gap-20
-                    pt-15
-                "
+                    text-center
+                    px-5
+                    py-20
+                    gap-6
+
+                    sm:px-10
+                    sm:py-24
+                    sm:gap-7
+
+                    md:px-16
+                    md:gap-8
+
+                    lg:w-1/2
+                    lg:mx-0
+                    lg:items-start
+                    lg:text-start
+                    lg:px-12
+
+                    xl:px-20
+                    xl:gap-9
+
+                    2xl:px-24
+                `}
+                style={{
+                    marginLeft: !isRTL ? "0" : undefined,
+                    marginRight: isRTL ? "0" : undefined,
+                }}
             >
                 {/* Label */}
                 <motion.p
+                    initial={{ opacity: 0, y: 25 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7 }}
                     className="
-                        font-medium
-                        tracking-wide
+                        w-full
                         text-lime-400
-                        text-[10px]
-                        md:text-[15px]
-                        xl:text-[18px]
+                        font-semibold
+                        tracking-wide
+                        text-xs
+                        sm:text-sm
+                        md:text-base
+                        xl:text-lg
                     "
-                    initial={{
-                        y: -50,
-                        opacity: 0,
-                    }}
-                    animate={{
-                        y: 0,
-                        opacity: 1,
-                    }}
-                    transition={{
-                        duration: 0.7,
-                    }}
                 >
                     ○ {slider.label}
                 </motion.p>
 
                 {/* Title */}
                 <motion.h1
-                    className="
-                        w-10/12
-                        h-max
-                        text-center
-                        text-[14px]
-                        leading-8
-                        sm:text-[15px]
-                        md:text-[18px]
-                        sm:leading-10
-                        lg:leading-12                   
-                        lg:text-3xl
-                        xl:text-4xl
-                    "
-                    initial={{
-                        y: -50,
-                        opacity: 0,
-                    }}
-                    animate={{
-                        y: 0,
-                        opacity: 1,
-                    }}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{
-                        duration: 0.7,
+                        duration: 0.8,
+                        delay: 0.1,
                     }}
+                    className="
+                        w-full
+                        max-w-2xl
+                        text-[#F4F8FC]
+drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]
+                        font-bold
+                        leading-[1.7]
+                        break-words
+                        text-2xl
+
+                        sm:text-3xl
+                        md:text-4xl
+
+                        lg:text-4xl
+                        xl:text-5xl
+                        2xl:text-6xl
+                    "
                 >
                     {slider.title}
                 </motion.h1>
 
                 {/* Description */}
                 <motion.p
-                    className="
-                        h-max
-                        w-9/12
-                        text-center
-                        text-[10px]
-                        leading-5
-                        text-white/50
-                        sm:text-[12px]
-                        sm:leading-8
-                        md:text-[14px]
-                        lg:text-[17px]
-                    "
-                    initial={{
-                        y: -60,
-                        opacity: 0,
-                    }}
-                    animate={{
-                        y: 0,
-                        opacity: 1,
-                    }}
+                    initial={{ opacity: 0, y: 25 }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{
                         duration: 0.9,
+                        delay: 0.2,
                     }}
+                   className="
+    w-full
+    max-w-xl
+    text-[#f3f4f5]
+    drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]
+    text-sm
+    leading-8
+    break-words
+
+    sm:text-base
+    sm:leading-9
+
+    md:text-lg
+
+    xl:text-xl
+    xl:leading-10
+"
                 >
                     {slider.description}
                 </motion.p>
 
                 {/* Button */}
-                <Link to={"products"}>
-
-                    <span className="
-                        flex
-                        items-center
-                        justify-center
-                        bg-[#a7ff21]
-                        text-[8px]
-                        text-nowrap
-                        px-4
-                        py-2
-                        rounded-2xl
-                        w-20
-                        h-5
-                        sm:h-8
-                        sm:w-30
-                        sm:text-[12px]
-                        md:h-max
-                        lg:h-12
-                        lg:w-40
-                        lg:text-[16px]
-                        text-center
-                        bg-(--accent)
-                        text-black
-                        cursor-pointer
-                        transition-all
-                        duration-200
-                    ">
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                        duration: 0.8,
+                        delay: 0.35,
+                    }}
+                    className="pt-2"
+                >
+                    <Link
+                        to="/products"
+                        className="
+                            inline-flex
+                            items-center
+                            justify-center
+                            min-h-11
+                            min-w-36
+                            px-7
+                            py-3
+                            rounded-2xl
+                            bg-(--accent)
+                            text-black
+                            text-sm
+                            sm:text-base
+                            font-semibold
+                            whitespace-nowrap
+                            shadow-lg
+                            shadow-black/20
+                            transition-all
+                            duration-300
+                            hover:brightness-110
+                            hover:-translate-y-1
+                            active:scale-95
+                        "
+                    >
                         {slider.button}
-                    </span>
-
-                </Link>
-
-                {/* Left fade */}
-                <div
-                    className="
-        pointer-events-none
-        absolute
-        w-10
-        h-full
-        top-0
-        left-full
-       bg-linear-to-r
-from-[#061B32]
-via-[#0B3655]/40
-
-        to-transparent
-    "
-                />
+                    </Link>
+                </motion.div>
             </div>
+
+            {/* Bottom Decorative Line */}
+            <div
+                className="
+                    absolute
+                    bottom-0
+                    inset-x-0
+                    h-px
+                    bg-gradient-to-r
+                    from-transparent
+                    via-white/30
+                    to-transparent
+                "
+            />
         </section>
     );
 }
