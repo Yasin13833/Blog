@@ -101,75 +101,7 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,scope=${{ matrix.image }},mode=max
 
-  deploy:
-    name: Deploy to server
-    needs: docker
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: production
-    env:
-      SSH_HOST: ${{ secrets.SSH_HOST }}
-      SSH_USER: ${{ secrets.SSH_USER }}
-      SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
-      SSH_KEY_PATH: ${{ github.workspace }}/.deploy_key
-      APP_DIR: /opt/blog
-      SITE_DOMAIN: ${{ vars.SITE_DOMAIN || secrets.SITE_DOMAIN }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Lowercase image owner
-        run: echo "IMAGE_OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
-
-      - name: Set up SSH
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "${{ secrets.SSH_KEY }}" > "$SSH_KEY_PATH"
-          chmod 600 "$SSH_KEY_PATH"
-          echo 'Host *' > ~/.ssh/config
-          echo '  StrictHostKeyChecking accept-new' >> ~/.ssh/config
-          echo '  UserKnownHostsFile ~/.ssh/known_hosts' >> ~/.ssh/config
-          echo '  IdentitiesOnly yes' >> ~/.ssh/config
-          echo '  ConnectTimeout 20' >> ~/.ssh/config
-          chmod 600 ~/.ssh/config
-
-      - name: Test the SSH connection
-        run: ssh -i "$SSH_KEY_PATH" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'echo SSH_OK; uname -sr'
-
-      - name: Copy compose files to server
-        run: |
-          ssh -i "$SSH_KEY_PATH" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "mkdir -p $APP_DIR"
-          tar -czf - docker-compose.yml Caddyfile \
-            | ssh -i "$SSH_KEY_PATH" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "tar -xzf - -C $APP_DIR"
-
-      - name: Pull images and restart
-        run: |
-          ssh -i "$SSH_KEY_PATH" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" bash -s -- \
-            "${{ secrets.GITHUB_TOKEN }}" "${{ github.actor }}" "$IMAGE_OWNER" <<'REMOTE'
-          set -euo pipefail
-          cd /opt/blog
-          echo "$1" | docker login ghcr.io -u "$2" --password-stdin
-          IMAGE_TAG=latest docker compose pull --quiet
-          IMAGE_TAG=latest docker compose up -d --remove-orphans
-          docker image prune -f
-          REMOTE
-
-      - name: Health check through nginx
-        run: |
-          for i in $(seq 1 24); do
-            if ssh -i "$SSH_KEY_PATH" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
-              'cd /opt/blog && docker compose exec -T front wget -qO- http://127.0.0.1/api/health'; then
-              echo "Deploy is healthy"
-              exit 0
-            fi
-            sleep 5
-          done
-          echo "Health check failed" >&2
-          exit 1
-
-      - name: Public HTTPS check
-        continue-on-error: true
-        run: curl -fsS "https://${SITE_DOMAIN}/api/health" || echo "Public check failed. Check DNS and the Caddy certificate."
-
-      - name: Remove SSH key
-        if: always()
-        run: rm -f "$SSH_KEY_PATH"
+  # The server has no open SSH port for GitHub runners, so it pulls the new
+  # images itself. On the server, cron runs /opt/blog/deploy.sh every 2 minutes:
+  # it downloads this compose file and the Caddyfile, pulls :latest and restarts
+  # only the containers whose image changed. Nothing to do in this workflow.

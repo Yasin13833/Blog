@@ -58,51 +58,42 @@ openssl rand -hex 32
 
 ## 4. GitHub settings
 
-### 4.1 Make a deploy key (on your own computer, not on the server)
+### 4.1 Log in to GHCR on the server (private images)
+
+Make a token on GitHub (Settings → Developer settings → Tokens) with `read:packages`
+and access to this repository. Then on the server:
 
 ```bash
-ssh-keygen -t ed25519 -C "github-deploy" -f ~/.ssh/blog_deploy -N ""
+echo 'YOUR_TOKEN' | docker login ghcr.io -u YOUR_GITHUB_USER --password-stdin
 ```
 
-Copy the public key to the server, so the deploy user can log in with it:
+Or make the three packages public: package page → Package settings → Change visibility.
+After that the server needs no token.
+
+### 4.2 Install the pull deploy
+
+GitHub Actions cannot open an SSH session to many Iranian servers, because the host
+blocks port 22 from other countries. So the server pulls instead of GitHub pushing.
 
 ```bash
-ssh-copy-id -i ~/.ssh/blog_deploy.pub you@YOUR_SERVER
+install -m 755 /opt/blog/deploy.sh /opt/blog/deploy.sh
+( crontab -l 2>/dev/null | grep -v deploy.sh; echo '*/2 * * * * /opt/blog/deploy.sh' ) | crontab -
+crontab -l
 ```
 
-Check it works:
+The first `/opt/blog/deploy.sh` must exist. Copy `scripts/deploy-server.sh` from this
+repository to `/opt/blog/deploy.sh`.
 
-```bash
-ssh -i ~/.ssh/blog_deploy you@YOUR_SERVER 'docker ps'
-```
+Every 2 minutes the script:
 
-If `docker ps` says permission denied, run `sudo usermod -aG docker you` on the server, then log out and in again.
+1. downloads `docker-compose.yml` and `Caddyfile` from the `main` branch,
+2. runs `docker compose pull`,
+3. restarts only what changed,
+4. stays quiet when nothing changed.
 
-### 4.2 Add the secrets in GitHub
+It writes to `/var/log/blog-deploy.log`. Your `.env` is never touched.
 
-Repository → Settings → Secrets and variables → Actions.
-
-Secrets:
-
-| Name | Value |
-|---|---|
-| `SSH_HOST` | server IP or host name |
-| `SSH_USER` | deploy user |
-| `SSH_PORT` | SSH port, or leave empty for 22 |
-| `SSH_KEY` | content of `~/.ssh/blog_deploy` (the private key) |
-
-Variable (Settings → Variables → Actions): `SITE_DOMAIN` = your public domain.
-
-The `GITHUB_TOKEN` is made by GitHub for each run. You do not add it.
-
-### 4.3 Make the images pullable
-
-GHCR packages are private by default. Either:
-
-- open each package page → Package settings → Change visibility → Public, or
-- keep them private. The deploy job logs in to GHCR with `GITHUB_TOKEN` before the pull.
-
-The second way works only if the server can log in. The workflow already does that step.
+There are no GitHub secrets to add for the deploy.
 
 ## 5. GitHub Actions
 
@@ -110,15 +101,18 @@ The second way works only if the server can log in. The workflow already does th
 
 1. `test` – installs the three apps, builds Front and Dashboard, checks the Back syntax.
 2. `docker` – builds three images and pushes them to GHCR with layer cache.
-3. `deploy` (main only) – copies `docker-compose.yml` and `Caddyfile` to `/opt/blog`,
-   pulls the new images, restarts the containers, prunes old images, then calls
-   `https://SITE_DOMAIN/api/health`.
 
-The `.env` on the server is never overwritten.
+Then the server picks up the new `:latest` images within 2 minutes.
+
+From your computer, a deploy is only this:
+
+```bash
+git push origin main
+```
 
 ## 6. First start and admin user
 
-Wait for the deploy job to pass, then create the first admin:
+Create the first admin once the API container is healthy:
 
 ```bash
 ssh you@YOUR_SERVER
