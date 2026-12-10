@@ -90,7 +90,6 @@ export default function Navbar() {
         );
 
         if (cancelled) return;
-        console.log(result)
         if (result?.data) {
           setSearchResult({
             products: Array.isArray(result.data.products)
