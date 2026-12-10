@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, useNavigate } from "react-router-dom";
 import Arabic from "../assets/image/Arabic.png";
@@ -18,7 +18,7 @@ import { fetchData, resolveMediaUrl } from "../Utils/fetchData";
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
-
+  const menuRef = useRef(null);
   const navbar = t("navbar", {
     returnObjects: true,
   });
@@ -70,6 +70,10 @@ export default function Navbar() {
       });
       return;
     }
+
+
+
+
 
     const params = new URLSearchParams();
 
@@ -127,7 +131,19 @@ export default function Navbar() {
       cancelled = true;
     };
   }, [search, lang]);
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
 
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
   const closeSearch = () => {
     setOpenModal(false);
     setSearch("");
@@ -146,7 +162,7 @@ export default function Navbar() {
         initial={{ y: -50 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
-          className="
+        className="
         w-full
         h-16
         fixed top-0 left-0 right-0
@@ -214,7 +230,7 @@ export default function Navbar() {
               src="/Logo.png"
               alt="logo"
               className="w-full h-full object-cover"
-              onClick={()=>navigate('/')}
+              onClick={() => navigate('/')}
             />
           </div>
 
@@ -258,10 +274,9 @@ export default function Navbar() {
                   after:duration-300
                   after:rounded-2xl
                   hover:after:scale-x-100
-                  ${
-                    isActive
-                      ? "text-(--primary)"
-                      : "text-white"
+                  ${isActive
+                    ? "text-(--primary)"
+                    : "text-white"
                   }
                 `}
                 to={item === "home" ? "/" : `/${item}`}
@@ -274,10 +289,10 @@ export default function Navbar() {
           {/* ================= LANGUAGES ================= */}
           <div
             className="
-              hidden
-              lg:flex
+              flex
               items-center
-              gap-2
+              gap-6
+              sm:gap-4
               xl:gap-8
               shrink-0
             "
@@ -344,52 +359,54 @@ export default function Navbar() {
           />
 
           {/* ================= MOBILE MENU ICON ================= */}
-          <FiMenu
-            className={`
-              w-7 h-7
-              sm:w-8 sm:h-8
-              text-white
-              md:hidden
-              shrink-0
-              cursor-pointer
-              relative
-              z-50
-              transition-all
-              duration-500
-              ease-in-out
-              hover:text-(--primary)
-              ${open && "rotate-90 text-(--primary) scale-110"}
-            `}
-            onClick={() => setOpen((prev) => !prev)}
-          />
+          <div ref={menuRef}>
+            <FiMenu
+              className={`
+        w-7 h-7
+        sm:w-8 sm:h-8
+        text-white
+        md:hidden
+        shrink-0
+        cursor-pointer
+        relative
+        z-50
+        transition-all
+        duration-500
+        ease-in-out
+        hover:text-(--primary)
+        ${open ? "rotate-90 text-(--primary) scale-110" : "rotate-0"}
+    `}
+              onClick={() => setOpen(prev => !prev)}
 
-          {/* ================= MOBILE MENU ================= */}
-          <AnimatePresence>
-            {open && (
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  scale: 0.9,
-                  y: -20,
-                  x: -20,
-                }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  y: 0,
-                  x: 0,
-                }}
-                exit={{
-                  opacity: 0,
-                  scale: 0.9,
-                  y: -20,
-                  x: -20,
-                }}
-                transition={{
-                  duration: 0.5,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="
+            />
+
+            {/* ================= MOBILE MENU ================= */}
+            <AnimatePresence>
+              {open && (
+                <motion.div
+                  initial={{
+                    opacity: 0,
+                    scale: 0.9,
+                    y: -20,
+                    x: -20,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    scale: 1,
+                    y: 0,
+                    x: 0,
+                  }}
+                  exit={{
+                    opacity: 0,
+                    scale: 0.9,
+                    y: -20,
+                    x: -20,
+                  }}
+                  transition={{
+                    duration: 0.5,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="
                   absolute
                   top-[calc(100%+8px)]
                   left-3
@@ -408,13 +425,14 @@ export default function Navbar() {
                   backdrop-blur-xl
                   shadow-[0_20px_60px_rgba(0,0,0,0.7)]
                 "
-              >
-                <ul className="flex flex-col w-full p-3 gap-1">
-                  {Object.keys(navbar).map((item, index) => (
-                    <NavLink
-                      key={index}
-                      to={item === "home" ? "/" : `/${item}`}
-                      className={({ isActive }) => `
+                >
+                  <ul className="flex flex-col w-full p-3 gap-1">
+                    {Object.keys(navbar).map((item, index) => (
+                      <NavLink
+                        onClick={() => setOpen(prev => !prev)}
+                        key={index}
+                        to={item === "home" ? "/" : `/${item}`}
+                        className={({ isActive }) => `
                         relative
                         flex
                         items-center
@@ -429,15 +447,14 @@ export default function Navbar() {
                         transition-all
                         duration-300
                         group
-                        ${
-                          isActive
+                        ${isActive
                             ? "text-(--primary) bg-white/[0.07]"
                             : "text-white/80 hover:text-white hover:bg-white/[0.04]"
-                        }
+                          }
                       `}
-                    >
-                      <span
-                        className="
+                      >
+                        <span
+                          className="
                           text-xs
                           font-mono
                           text-white/30
@@ -445,26 +462,26 @@ export default function Navbar() {
                           transition-colors
                           duration-300
                         "
-                      >
-                        0{index + 1}
-                      </span>
+                        >
+                          0{index + 1}
+                        </span>
 
-                      <motion.span
-                        initial={{ opacity: 0, x: -15 }}
-                        animate={{
-                          opacity: open ? 1 : 0,
-                          x: open ? 0 : -15,
-                        }}
-                        transition={{
-                          duration: 0.3,
-                          delay: index * 0.06,
-                        }}
-                      >
-                        {navbar[item]}
-                      </motion.span>
+                        <motion.span
+                          initial={{ opacity: 0, x: -15 }}
+                          animate={{
+                            opacity: open ? 1 : 0,
+                            x: open ? 0 : -15,
+                          }}
+                          transition={{
+                            duration: 0.3,
+                            delay: index * 0.06,
+                          }}
+                        >
+                          {navbar[item]}
+                        </motion.span>
 
-                      <span
-                        className="
+                        <span
+                          className="
                           w-1.5
                           h-1.5
                           rounded-full
@@ -474,82 +491,83 @@ export default function Navbar() {
                           transition-all
                           duration-300
                         "
-                      />
-                    </NavLink>
-                  ))}
+                        />
+                      </NavLink>
+                    ))}
 
-                  {/* ================= MOBILE LANGUAGES ================= */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{
-                      opacity: open ? 1 : 0,
-                      y: open ? 0 : 15,
-                    }}
-                    transition={{
-                      duration: 0.4,
-                      delay: 0.3,
-                    }}
-                    className="
+                    {/* ================= MOBILE LANGUAGES ================= */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 15 }}
+                      animate={{
+                        opacity: open ? 1 : 0,
+                        y: open ? 0 : 15,
+                      }}
+                      transition={{
+                        duration: 0.4,
+                        delay: 0.3,
+                      }}
+                      className="
                       mt-3
                       pt-4
                       border-t
                       border-white/10
                       px-2
                     "
-                  >
-                    <div
-                      className="
+                    >
+                      <div
+                        className="
                         flex
                         w-full
                         justify-center
                         items-center
                         gap-5
                       "
-                    >
-                      <button
-                        onClick={() => i18n.changeLanguage("ar")}
-                        className="
+                      >
+                        <button
+                          onClick={() => i18n.changeLanguage("ar")}
+                          className="
                           w-10 h-10
                           flex items-center justify-center
                           rounded-xl
                           hover:bg-white/10
                           transition-all
                         "
-                      >
-                        <img src="Arabic.png" alt="العربية" className="w-7 h-7" />
-                      </button>
+                        >
+                          <img src="./src/assets/image/Arabic.png" alt="العربية" className="w-7 h-7" />
+                        </button>
 
-                      <button
-                        onClick={() => i18n.changeLanguage("en")}
-                        className="
+                        <button
+                          onClick={() => i18n.changeLanguage("en")}
+                          className="
                           w-10 h-10
                           flex items-center justify-center
                           rounded-xl
                           hover:bg-white/10
                           transition-all
                         "
-                      >
-                        <img src="English.png" alt="English" className="w-7 h-7" />
-                      </button>
+                        >
+                          <img src="./src/assets/image/English.png" alt="English" className="w-7 h-7" />
+                        </button>
 
-                      <button
-                        onClick={() => i18n.changeLanguage("fa")}
-                        className="
+                        <button
+                          onClick={() => i18n.changeLanguage("fa")}
+                          className="
                           w-10 h-10
                           flex items-center justify-center
                           rounded-xl
                           hover:bg-white/10
                           transition-all
                         "
-                      >
-                        <img src="Persian.png" alt="فارسی" className="w-7 h-7" />
-                      </button>
-                    </div>
-                  </motion.div>
-                </ul>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                        >
+                          <img src="./src/assets/image/Persian.png" alt="فارسی" className="w-7 h-7" />
+                        </button>
+                      </div>
+                    </motion.div>
+                  </ul>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </motion.nav>
 
