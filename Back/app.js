@@ -59,7 +59,34 @@ app.use((req, res, next) => {
 
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: false, limit: "1mb" }));
-app.use("/upload", express.static(path.join(__dirname, "Public"), { maxAge: "1d" }));
+// Public media folder: serve only known image/PDF files, no listing, no dotfiles.
+const PUBLIC_FILE_PATTERN = /\.(?:jpe?g|png|webp|avif|pdf)$/i;
+app.use("/upload", (req, res, next) => {
+  let requestedPath = req.path;
+  try {
+    requestedPath = decodeURIComponent(req.path);
+  } catch {
+    return res.status(404).end();
+  }
+  if (!PUBLIC_FILE_PATTERN.test(requestedPath)) return res.status(404).end();
+  return next();
+});
+app.use(
+  "/upload",
+  express.static(path.join(__dirname, "Public"), {
+    maxAge: "1d",
+    index: false,
+    dotfiles: "ignore",
+    fallthrough: false,
+    setHeaders: (res, filePath) => {
+      res.setHeader("X-Content-Type-Options", "nosniff");
+      // PDFs keep their viewer; images never run scripts.
+      if (!filePath.toLowerCase().endsWith(".pdf")) {
+        res.setHeader("Content-Security-Policy", "default-src 'none'; img-src 'self'; sandbox");
+      }
+    },
+  })
+);
 app.use(exportValidation);
 
 app.get("/api/health", (req, res) => {
