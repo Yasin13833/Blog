@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, useNavigate } from "react-router-dom";
-import Arabic from "../assets/image/Arabic.png";
-import English from "../assets/image/English.png";
-import Persian from "../assets/image/Persian.png";
+import Arabic from "../../assets/image/Arabic.png";
+import Persian from "../../assets/image/Persian.png";
+import English from "../../assets/image/English.png";
 import {
   FiMenu,
   FiSearch,
@@ -14,7 +14,7 @@ import {
   FiGrid,
 } from "react-icons/fi";
 import { motion, AnimatePresence } from "motion/react";
-import { fetchData, resolveMediaUrl } from "../Utils/fetchData";
+import { fetchData, resolveMediaUrl } from "../../Utils/fetchData";
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
