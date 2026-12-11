@@ -532,7 +532,7 @@ export default function Navbar() {
                           transition-all
                         "
                         >
-                          <img src="./src/assets/image/Arabic.png" alt="العربية" className="w-7 h-7" />
+                          <img src={Arabic} alt="العربية" className="w-7 h-7" />
                         </button>
 
                         <button
@@ -545,7 +545,7 @@ export default function Navbar() {
                           transition-all
                         "
                         >
-                          <img src="./src/assets/image/English.png" alt="English" className="w-7 h-7" />
+                          <img src={English} alt="English" className="w-7 h-7" />
                         </button>
 
                         <button
@@ -558,7 +558,7 @@ export default function Navbar() {
                           transition-all
                         "
                         >
-                          <img src="./src/assets/image/Persian.png" alt="فارسی" className="w-7 h-7" />
+                          <img src={Persian} alt="فارسی" className="w-7 h-7" />
                         </button>
                       </div>
                     </motion.div>
