@@ -311,6 +311,9 @@ export default function CategoryDetail() {
                             className="
                                 order-2
                                 lg:order-1
+                                flex
+                                items-center
+                                justify-center
                             "
                         >
 
@@ -327,6 +330,8 @@ export default function CategoryDetail() {
     border
     border-sky-300/15
     shadow-[0_30px_100px_rgba(0,15,35,0.4)]
+        lg:w-12/12
+        md:w-7/12
 "
                             >
 
@@ -418,95 +423,12 @@ export default function CategoryDetail() {
 
                                 )}
 
-                                {/* Sort Order */}
-
-                                <div
-                                    className="
-                                        absolute
-                                        bottom-6
-                                        left-6
-                                        z-20
-                                        px-4
-                                        py-2
-                                        rounded-full
-                                        bg-black/60
-                                        backdrop-blur-xl
-                                        border
-                                        border-white/10
-                                        text-[10px]
-                                        text-white/50
-                                    "
-                                >
-
-                                    {category.sortOrder ?? 0}
-
-                                </div>
+                            
 
                             </div>
 
 
-                            {/* Icon */}
-
-                            {category.icon && (
-
-                                <div
-                                    className="
-                                        flex
-                                        items-center
-                                        gap-4
-                                        mt-5
-                                    "
-                                >
-
-                                    <div
-                                        className="
-                                            w-16
-                                            h-16
-                                            rounded-2xl
-                                            overflow-hidden
-                                            bg-[#101720]
-                                            border
-                                            border-white/10
-                                            shrink-0
-                                        "
-                                    >
-
-                                        <img
-                                            src={resolveMediaUrl(category.icon)}
-                                            alt=""
-                                            loading="lazy"
-                                            decoding="async"
-                                            className="
-                                                w-full
-                                                h-full
-                                                object-cover
-                                            "
-                                        />
-
-                                    </div>
-
-                                    <div>
-
-                                        <p
-                                            className="
-                                                text-[10px]
-                                                text-white/30
-                                                tracking-wider
-                                                mb-1
-                                            "
-                                        >
-                                            {t("detailCategory.icon")}
-                                        </p>
-
-                                        <p className="text-sm text-white/50">
-                                            {category.name}
-                                        </p>
-
-                                    </div>
-
-                                </div>
-
-                            )}
+                         
 
                         </motion.div>
 
@@ -656,9 +578,7 @@ export default function CategoryDetail() {
 
                                 )}
 
-                                <InfoTag>
-                                    {category.sortOrder ?? 0}
-                                </InfoTag>
+                             
 
                             </div>
 

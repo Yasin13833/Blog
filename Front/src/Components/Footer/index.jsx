@@ -46,19 +46,9 @@ export default function Footer() {
       ">
 
         <div className="
-    flex
-    flex-col
-    gap-10
-
-    sm:grid
-    sm:grid-cols-2
-
-    lg:flex
-    lg:flex-row
-    lg:flex-nowrap
-    lg:items-start
-    lg:justify-between
-    lg:gap-10
+   flex flex-col items-center justify-center gap-15
+   sm:flex-row sm:flex-wrap
+   lg:flex-nowrap lg:items-start
   ">
 
 
@@ -78,7 +68,7 @@ export default function Footer() {
             transition={{
               duration: 0.6
             }}
-            className="flex flex-col gap-5 items-center"
+            className="flex flex-col gap-5 items-center md:w-full"
           >
 
             {/* Logo */}
@@ -135,7 +125,7 @@ export default function Footer() {
               duration: 0.6,
               delay: 0.1
             }}
-            className="text-center"
+            className="text-center sm:min-h-70 sm:w-5/12 "
           >
 
             <h3 className="
@@ -177,7 +167,7 @@ export default function Footer() {
           </motion.div>
 
 
-          {/* Company */}
+          {/* Page */}
           <motion.div
             initial={{
               opacity: 0,
@@ -194,6 +184,7 @@ export default function Footer() {
               duration: 0.6,
               delay: 0.2
             }}
+            className="sm:w-5/12  sm:min-h-70"
           >
 
             <h3 className="
@@ -235,10 +226,6 @@ export default function Footer() {
 
           </motion.div>
 
-
-
-
-
           {/* Contact Button */}
           <motion.div
             initial={{
@@ -256,15 +243,15 @@ export default function Footer() {
               duration: 0.6,
               delay: 0.4
             }}
-            className="sm:col-span-2 lg:col-span-1 self-center"
+            className="sm:col-span-2 lg:col-span-1 md:w-full self-center"
           >
 
-            <motion.a
-              href="/contact-us"
-              whileHover={{
-                y: -3
-              }}
-              className="
+            <Link to={'/contact'}>
+              <motion.div
+                whileHover={{
+                  y: -3
+                }}
+                className="
                 group
                 flex
                 items-center
@@ -273,7 +260,6 @@ export default function Footer() {
                 w-50
                 lg:w-36
                 h-13
-                md:w-8/12
                 mx-auto
                 border
                 border-white/20
@@ -284,20 +270,23 @@ export default function Footer() {
                 transition-colors
                 duration-300
                 rounded-2xl
+                text-nowrap
+                
               "
-            >
+              >
 
-              {footer.contactButton}
+                {footer.contactButton}
 
-              <FiArrowUpRight
-                className="
+                <FiArrowUpRight
+                  className="
                   group-hover:opacity-100
                   transition-opacity
                   duration-300
                 "
-              />
+                />
 
-            </motion.a>
+              </motion.div>
+            </Link>
 
           </motion.div>
 

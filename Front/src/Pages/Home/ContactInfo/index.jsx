@@ -20,7 +20,7 @@ export default function ContactInfo() {
 
     return (
         <div
-           className="
+            className="
   relative
   w-full
   min-h-screen
@@ -42,7 +42,7 @@ export default function ContactInfo() {
 
         >
             <div
-              className="
+                className="
   w-full
   max-w-7xl
   mx-auto
@@ -76,7 +76,7 @@ export default function ContactInfo() {
                         duration: 0.9,
                         ease: [0.22, 1, 0.36, 1],
                     }}
-                  className="
+                    className="
   relative
   w-full
   h-56
@@ -105,7 +105,9 @@ export default function ContactInfo() {
                             duration: 1.4,
                             ease: "easeOut",
                         }}
-                       className="
+                        loading="lazy"
+                        decoding="async"
+                        className="
   w-full
   h-full
   object-cover
@@ -133,7 +135,7 @@ export default function ContactInfo() {
                         duration: 0.8,
                         ease: [0.22, 1, 0.36, 1],
                     }}
-                  className="
+                    className="
   w-full
   min-w-0
   flex
@@ -145,7 +147,7 @@ export default function ContactInfo() {
                 >
                     {/* Small Title */}
                     <p
-                       className="
+                        className="
   text-[10px]
   min-[375px]:text-xs
   sm:text-sm
@@ -161,7 +163,7 @@ export default function ContactInfo() {
 
                     {/* Title */}
                     <h2
-                       className="
+                        className="
   w-full
   max-w-xl
   text-2xl
@@ -182,7 +184,7 @@ export default function ContactInfo() {
 
                     {/* Description */}
                     <p
-                     className="
+                        className="
   w-full
   max-w-lg
   text-xs
@@ -206,86 +208,7 @@ export default function ContactInfo() {
                             href={`tel:${contactInfo.phoneValue}`}
                             whileHover={{ x: 8 }}
                             transition={{ duration: 0.25 }}
-                        className="
-  group
-  w-full
-  min-w-0
-  flex
-  items-center
-  justify-between
-  gap-3
-  sm:gap-4
-  py-4
-  sm:py-5
-  border-b
-  border-white/15
-  cursor-pointer
-"
-                        >
-                            <div className="min-w-0 flex items-center gap-3 sm:gap-4">
-                                <div
-                                   className="
-  shrink-0
-  w-9
-  h-9
-  sm:w-10
-  sm:h-10
-  flex
-  items-center
-  justify-center
-  rounded-full
-  bg-white/10
-  text-lime-300
-  group-hover:bg-lime-300
-  group-hover:text-black
-  transition-all
-  duration-300
-"
-                                >
-                                    <FiPhone />
-                                </div>
-
-                                <div className="min-w-0 flex-1">
-                                    <p
-                                     className="
-  text-[11px]
-  sm:text-xs
-  text-white/40
-  mb-1
-"
-                                    >
-                                        {contactInfo.phone}
-                                    </p>
-
-                                    <p
-                               className="
-  text-xs
-  min-[375px]:text-sm
-  sm:text-base
-  break-all
-"
-                                    >
-                                        {contactInfo.phoneValue}
-                                    </p>
-                                </div>
-                            </div>
-
-                            <FiArrowUpRight
-                                className="
-                                    shrink-0
-                                    text-white/40
-                                    group-hover:text-lime-300
-                                    transition-colors
-                                "
-                            />
-                        </motion.a>
-
-                        {/* Phone2 */}
-                        <motion.a
-                            href={`tel:${contactInfo.phoneValue}`}
-                            whileHover={{ x: 8 }}
-                            transition={{ duration: 0.25 }}
-                          className="
+                            className="
   group
   w-full
   min-w-0
@@ -337,7 +260,86 @@ export default function ContactInfo() {
                                     </p>
 
                                     <p
-                                       className="
+                                        className="
+  text-xs
+  min-[375px]:text-sm
+  sm:text-base
+  break-all
+"
+                                    >
+                                        {contactInfo.phoneValue}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <FiArrowUpRight
+                                className="
+                                    shrink-0
+                                    text-white/40
+                                    group-hover:text-lime-300
+                                    transition-colors
+                                "
+                            />
+                        </motion.a>
+
+                        {/* Phone2 */}
+                        <motion.a
+                            href={`tel:${contactInfo.phoneValue2}`}
+                            whileHover={{ x: 8 }}
+                            transition={{ duration: 0.25 }}
+                            className="
+  group
+  w-full
+  min-w-0
+  flex
+  items-center
+  justify-between
+  gap-3
+  sm:gap-4
+  py-4
+  sm:py-5
+  border-b
+  border-white/15
+  cursor-pointer
+"
+                        >
+                            <div className="min-w-0 flex items-center gap-3 sm:gap-4">
+                                <div
+                                    className="
+  shrink-0
+  w-9
+  h-9
+  sm:w-10
+  sm:h-10
+  flex
+  items-center
+  justify-center
+  rounded-full
+  bg-white/10
+  text-lime-300
+  group-hover:bg-lime-300
+  group-hover:text-black
+  transition-all
+  duration-300
+"
+                                >
+                                    <FiPhone />
+                                </div>
+
+                                <div className="min-w-0 flex-1">
+                                    <p
+                                        className="
+  text-[11px]
+  sm:text-xs
+  text-white/40
+  mb-1
+"
+                                    >
+                                        {contactInfo.phone}
+                                    </p>
+
+                                    <p
+                                        className="
   text-xs
   min-[375px]:text-sm
   sm:text-base
@@ -359,14 +361,14 @@ export default function ContactInfo() {
                             />
                         </motion.a>
 
-                       {/* Address */}
-<motion.a
-    href="https://nshn.ir/7b1dsCWJjgsE"
-    target="_blank"
-    rel="noopener noreferrer"
-    whileHover={{ x: 8 }}
-    transition={{ duration: 0.25 }}
-    className="
+                        {/* Address */}
+                        <motion.a
+                            href="https://nshn.ir/7b1dsCWJjgsE"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileHover={{ x: 8 }}
+                            transition={{ duration: 0.25 }}
+                            className="
         group
         w-full
         min-w-0
@@ -381,11 +383,11 @@ export default function ContactInfo() {
         border-white/15
         cursor-pointer
     "
->
-    <div className="min-w-0 flex flex-1 items-center gap-3 sm:gap-4">
+                        >
+                            <div className="min-w-0 flex flex-1 items-center gap-3 sm:gap-4">
 
-        <div
-            className="
+                                <div
+                                    className="
                 shrink-0
                 w-9
                 h-9
@@ -402,17 +404,17 @@ export default function ContactInfo() {
                 transition-all
                 duration-300
             "
-        >
-            <FiMapPin />
-        </div>
+                                >
+                                    <FiMapPin />
+                                </div>
 
-        <div className="min-w-0 flex-1">
-            <p className="text-[11px] sm:text-xs text-white/40 mb-1">
-                {contactInfo.address}
-            </p>
+                                <address className="min-w-0 flex-1">
+                                    <p className="text-[11px] sm:text-xs text-white/40 mb-1">
+                                        {contactInfo.address}
+                                    </p>
 
-            <p
-                className="
+                                    <p
+                                        className="
                     text-xs
                     min-[375px]:text-sm
                     sm:text-base
@@ -420,14 +422,14 @@ export default function ContactInfo() {
                     line-clamp-2
                     break-words
                 "
-            >
-                {contactInfo.addressValue}
-            </p>
-        </div>
-    </div>
+                                    >
+                                        {contactInfo.addressValue}
+                                    </p>
+                                </address>
+                            </div>
 
-    <FiArrowUpRight
-        className="
+                            <FiArrowUpRight
+                                className="
             shrink-0
             text-white/40
             text-lg
@@ -435,8 +437,8 @@ export default function ContactInfo() {
             group-hover:text-lime-300
             transition-colors
         "
-    />
-</motion.a>
+                            />
+                        </motion.a>
                     </div>
                 </motion.div>
             </div>

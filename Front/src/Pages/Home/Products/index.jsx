@@ -10,9 +10,9 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import { fetchData, resolveMediaUrl } from '../../../Utils/fetchData';
 import Notify from '../../../Utils/Notify';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 export default function Products() {
-  const navigate = useNavigate()
+
   const { t, i18n } = useTranslation()
   const langue = i18n.language;
 
@@ -436,26 +436,26 @@ export default function Products() {
 
 
         {/* View All */}
-        <motion.div
-          onClick={() => navigate('products')}
-          variants={{
-            hidden: {
-              opacity: 0,
-              x: -25
-            },
-            visible: {
-              opacity: 1,
-              x: 0,
-              transition: {
-                duration: 0.6,
-                ease: "easeOut"
+        <Link to={'products'}>
+          <motion.div
+            variants={{
+              hidden: {
+                opacity: 0,
+                x: -25
+              },
+              visible: {
+                opacity: 1,
+                x: 0,
+                transition: {
+                  duration: 0.6,
+                  ease: "easeOut"
+                }
               }
-            }
-          }}
-          whileHover={{
-            x: 6
-          }}
-          className="
+            }}
+            whileHover={{
+              x: 6
+            }}
+            className="
       flex
       items-center
       gap-2
@@ -466,22 +466,23 @@ export default function Products() {
       cursor-pointer
       w-fit
     "
-        >
-          <p className="text-sm sm:text-base">
-            {product.viewAll}
-          </p>
-
-          <motion.div
-            whileHover={{
-              rotate: -45
-            }}
-            transition={{
-              duration: 0.25
-            }}
           >
-            <FiArrowDownRight className="text-lg" />
+            <p className="text-sm sm:text-base">
+              {product.viewAll}
+            </p>
+
+            <motion.div
+              whileHover={{
+                rotate: -45
+              }}
+              transition={{
+                duration: 0.25
+              }}
+            >
+              <FiArrowDownRight className="text-lg" />
+            </motion.div>
           </motion.div>
-        </motion.div>
+        </Link>
       </motion.div>
       {/* Products */}
 

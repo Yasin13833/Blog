@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 import { fetchData, resolveMediaUrl } from "../../../Utils/fetchData";
 
 import Notify from "../../../Utils/Notify";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import HomeCategorySkeleton from "../../../Components/Skeleton/HomeCategorySkeleton";
 
 export default function Category() {
@@ -45,8 +45,8 @@ export default function Category() {
   });
 
   return (
-    <div
-     className="
+    <section
+      className="
   w-full
   min-h-screen
   bg-[linear-gradient(120deg,#075C68_0%,#10515C_50%,#091D32_100%)]
@@ -119,7 +119,7 @@ export default function Category() {
               delay: 0.08,
               ease: "easeOut"
             }}
-         className="
+            className="
   text-[10px]
   min-[375px]:text-xs
   sm:text-sm
@@ -138,7 +138,7 @@ export default function Category() {
           {/* Big Title */}
 
           <h2
-          className="
+            className="
   text-xl
   min-[375px]:text-2xl
   sm:text-3xl
@@ -159,7 +159,7 @@ export default function Category() {
           {/* Description */}
 
           <p
-           className="
+            className="
   text-[11px]
   min-[375px]:text-xs
   sm:text-sm
@@ -178,14 +178,15 @@ export default function Category() {
 
           {/* View All */}
 
-          <motion.div
-            whileHover={{
-              x: 6,
-            }}
-            transition={{
-              duration: 0.2,
-            }}
-         className="
+          <Link to={'/categories'}>
+            <motion.div
+              whileHover={{
+                x: 6,
+              }}
+              transition={{
+                duration: 0.2,
+              }}
+              className="
   flex
   items-center
   gap-2
@@ -198,11 +199,12 @@ export default function Category() {
   tracking-wider
   cursor-pointer
 "
-          >
-            <FiArrowRight />
-            <span>{category.viewAll}</span>
+            >
+              <FiArrowRight />
+              <span>{category.viewAll}</span>
 
-          </motion.div>
+            </motion.div>
+          </Link>
         </div>
 
         {/* ================= CATEGORY CARDS ================= */}
@@ -222,7 +224,7 @@ export default function Category() {
               },
             },
           }}
-         className="
+          className="
   w-full
   grid
   grid-cols-1
@@ -238,7 +240,6 @@ export default function Category() {
           {loading ? <HomeCategorySkeleton /> : categories?.map((item, index) => (
             <Link to={`detail-categories/${item._id}`} key={index}>
               <motion.div
-                key={item._id}
                 variants={{
                   hidden: {
                     opacity: 0,
@@ -262,7 +263,7 @@ export default function Category() {
                     duration: 0.2,
                   },
                 }}
-               className="
+                className="
   group
   h-full
   min-w-0
@@ -338,7 +339,7 @@ export default function Category() {
                   />
                 </div>
 
-              
+
                 {/* ================= TITLE ================= */}
                 <h3
                   className="
@@ -448,6 +449,6 @@ export default function Category() {
           ))}
         </motion.div>
       </motion.div>
-    </div>
+    </section>
   );
 }

@@ -48,19 +48,19 @@
         "title": "Working Hours",
         "time": "Every day except Friday, 8:00 to 16:00"
       },
-      "mapAlt": "Location of AgriFlow head office in Mashhad"
+      "mapAlt": "Location of Water Wealth Creators head office in Mashhad"
     },
     "faq": {
       "label": "Frequently Asked Questions",
-      "title": "Before You Contact Us, Read This.",
+      "title": "Read Before Sending a Message",
       "items": [
         {
           "question": "How do I choose the right pipe size?",
           "answer": "Choosing the right pipe size depends on several factors, including the type of irrigation system, water flow rate, required pressure, and pipeline length. For more accurate guidance, send your project specifications to the ServatAfrinanAb team."
         },
         {
-          "question": "Do you provide services for farms and agricultural sites?",
-          "answer": "ServatAfrinanAb specializes in providing products and equipment for irrigation systems and agricultural applications. Contact our team to learn more about the products and services available for your project."
+          "question": "What is the difference between drip, threaded, and welded fittings?",
+          "answer": "Each type of fitting has a different application depending on the pipe material, installation method, and water supply system requirements. Drip fittings are mainly used in drip irrigation networks, threaded fittings provide easy connections for polyethylene pipes, and welded fittings create strong, permanent joints. The right choice depends on the system design and its specific requirements."
         },
         {
           "question": "Can I request a price quotation for a project?",
@@ -164,8 +164,8 @@
     "bigTitle": "Let's stay connected.",
     "description": "For more information, consultation, and details about our products and services, get in touch with us through the contact information below.",
     "phone": "Phone",
-    "phoneValue": "0910-5645-615",
-    "phoneValue2": "0902-9523-634",
+    "phoneValue": "09105645615",
+    "phoneValue2": "09029523634",
     "email": "Email",
     "emailValue": "info@example.com",
     "address": "Address",
@@ -220,7 +220,7 @@
       }
     ],
     "contactButton": "Contact Us",
-    "logoText" : "Water Wealth Creators"
+    "logoText": "Water Wealth Creators"
   },
   "about": {
     "hero": {
@@ -233,7 +233,7 @@
       "title": "From the Soil, for a Better Future.",
       "text2": "We work alongside farmers and local communities, providing high-quality products, expert consultation, and long-term support to make agriculture more efficient and sustainable.",
       "button": "Our Products",
-      "videoLabel": "AGRIFLOW · IRRIGATION",
+      "videoLabel": "Water Wealth Creators · IRRIGATION",
       "videoTitle": "Our Mission",
       "videoText": "Water is life; sustainable agriculture is the future.",
       "videoBadge": "How to Irrigate Crops"
@@ -344,8 +344,8 @@
   "seo": {
     "home": {
       "title": "Modern Irrigation and Agricultural Solutions",
-      "description": "Explore AgriFlow's specialized irrigation and agricultural products and equipment. Discover practical solutions to improve irrigation systems and increase agricultural productivity.",
-      "keywords": "AgriFlow, irrigation, agriculture, irrigation equipment, agricultural products, PVC pipes, irrigation fittings"
+      "description": "Explore Water Wealth Creators's specialized irrigation and agricultural products and equipment. Discover practical solutions to improve irrigation systems and increase agricultural productivity.",
+      "keywords": "Water Wealth Creators, irrigation, agriculture, irrigation equipment, agricultural products, PVC pipes, irrigation fittings"
     },
     "products": {
       "title": "Agricultural and Irrigation Products",
@@ -357,12 +357,12 @@
     },
     "about": {
       "title": "About Us",
-      "description": "Get to know AgriFlow, a provider of agricultural and irrigation products and solutions dedicated to improving water management and increasing productivity."
+      "description": "Get to know Water Wealth Creators, a provider of agricultural and irrigation products and solutions dedicated to improving water management and increasing productivity."
     },
     "contact": {
       "title": "Contact Us",
-      "description": "Contact AgriFlow's experts for professional advice, price inquiries, and information about agricultural and irrigation products and equipment.",
-      "keywords": "Contact AgriFlow, Get in touch with AgriFlow, irrigation consultation, irrigation equipment price inquiry, agricultural product support, irrigation equipment"
+      "description": "Contact Water Wealth Creators's experts for professional advice, price inquiries, and information about agricultural and irrigation products and equipment.",
+      "keywords": "Contact Water Wealth Creators, Get in touch with Water Wealth Creators, irrigation consultation, irrigation equipment price inquiry, agricultural product support, irrigation equipment"
     }
   }
 }

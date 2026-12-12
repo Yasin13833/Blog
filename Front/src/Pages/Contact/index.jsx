@@ -37,9 +37,10 @@ export default function Contact() {
       >
         <div className="w-full md:w-1/2">
           <motion.p
-            initial={{ y: -50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.7 }}
+            initial={{ y: 20, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6 }}
             className="mb-5 text-sm font-medium tracking-wide text-lime-400"
           >
             ○ {contact.label}
@@ -47,9 +48,10 @@ export default function Contact() {
 
           <motion.h1
             id="contact-heading"
-            initial={{ y: -40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            initial={{ y: 20, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
             className="text-4xl font-semibold leading-tight text-white md:text-5xl"
           >
             {contact.title}
@@ -60,9 +62,10 @@ export default function Contact() {
           </motion.h1>
 
           <motion.p
-            initial={{ y: -30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            initial={{ y: 20, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 max-w-xl text-base leading-7 text-gray-400"
           >
             {contact.description}
@@ -70,17 +73,18 @@ export default function Contact() {
         </div>
 
         <motion.div
-          initial={{ x: -100, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ duration: 1 }}
+          initial={{ x: 30, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8 }}
           className="h-[300px] w-full overflow-hidden rounded-2xl md:h-[400px] md:w-5/12"
         >
           <img
             src={contactImg}
             className="h-full w-full object-cover brightness-80"
             alt={contact.imageAlt || contact.title}
-            loading="eager"
-            fetchPriority="high"
+            loading="lazy"
+            decoding="async"
           />
         </motion.div>
       </section>
