@@ -328,11 +328,53 @@ export default function Categories() {
 ">
 
 
-      <title>{t('seo.categories.title')}</title>
+      <title>{t("seo.categories.title")}</title>
+
       <meta
         name="description"
-        content={t('seo.categories.description')}
+        content={t("seo.categories.description")}
       />
+
+      <meta
+        name="robots"
+        content="index, follow"
+      />
+
+      <link
+        rel="canonical"
+        href="https://servatafrinanab.com/categories"
+      />
+
+      <meta
+        property="og:type"
+        content="website"
+      />
+
+      <meta
+        property="og:site_name"
+        content="ثروت آفرینان آب"
+      />
+
+      <meta
+        property="og:title"
+        content={t("seo.categories.title")}
+      />
+
+      <meta
+        property="og:description"
+        content={t("seo.categories.description")}
+      />
+
+      <meta
+        property="og:url"
+        content="https://servatafrinanab.com/categories"
+      />
+
+      <meta
+        property="og:image"
+        content="https://servatafrinanab.com/Logo.png"
+      />
+
       {/* =====================================================
           HERO
       ===================================================== */}

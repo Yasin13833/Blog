@@ -52,7 +52,6 @@ export default function ProductDetail() {
                     `/public/products/${id}?lang=${langue}&relatedLimit=3`
                 );
 
-                console.log("PRODUCT DETAIL:", result);
 
                 if (result?.success) {
                     setData(result.data);
@@ -61,7 +60,6 @@ export default function ProductDetail() {
                         description: result.data.product.seo.description,
                         keywords: result.data.product.seo.keywords
                     })
-                    console.log(result.data.product.seo)
                 } else {
                     setError(true);
                 }
@@ -112,15 +110,7 @@ export default function ProductDetail() {
                     justify-center
                 "
             >
-                <title>{seo.title}</title>
-                <meta
-                    name="description"
-                    content={seo.description}
-                />
-                <meta
-                    name="keywords"
-                    content={seo.keywords}
-                />
+
                 <div className="flex flex-col items-center gap-5">
                     <div
                         className="
@@ -216,7 +206,6 @@ export default function ProductDetail() {
     // SPECIFICATIONS
     // =====================================================
 
-    const specifications = product.specifications || {};
 
     // =====================================================
     // FEATURES
@@ -235,6 +224,65 @@ export default function ProductDetail() {
                 overflow-hidden
             "
         >
+
+
+            <title>
+                {seo.title || product.name} | ثروت آفرینان آب
+            </title>
+
+            <meta
+                name="description"
+                content={
+                    seo.description ||
+                    product.shortDescription ||
+                    product.description
+                }
+            />
+
+            {seo.keywords && (
+                <meta
+                    name="keywords"
+                    content={seo.keywords}
+                />
+            )}
+
+            <meta name="robots" content="index, follow" />
+
+            <link
+                rel="canonical"
+                href={`https://servatafrinanab.com/detail-product/${product._id}`}
+            />
+
+            <meta property="og:type" content="product" />
+
+            <meta
+                property="og:site_name"
+                content="ثروت آفرینان آب"
+            />
+
+            <meta
+                property="og:title"
+                content={`${seo.title || product.name} | ثروت آفرینان آب`}
+            />
+
+            <meta
+                property="og:description"
+                content={
+                    seo.description ||
+                    product.shortDescription ||
+                    product.description
+                }
+            />
+
+            <meta
+                property="og:url"
+                content={`https://servatafrinanab.com/detail-product/${product._id}`}
+            />
+
+            <meta
+                property="og:image"
+                content={resolveMediaUrl(product.thumbnail)}
+            />
             {/* =================================================
                 HERO
             ================================================= */}

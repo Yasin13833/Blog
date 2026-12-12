@@ -21,14 +21,46 @@ export default function Contact() {
 
   return (
     <main>
-      <title>{t('seo.contact.title')}</title>
+      <title>{t("seo.contact.title")}</title>
+
       <meta
         name="description"
-        content={t('seo.contact.description')}
+        content={t("seo.contact.description")}
       />
+
+
+      <meta name="robots" content="index, follow" />
+
+      <link
+        rel="canonical"
+        href="https://servatafrinanab.com/contact"
+      />
+
+      <meta property="og:type" content="website" />
+
       <meta
-        name="keywords"
-        content={t('seo.contact.keywords')}
+        property="og:site_name"
+        content="ثروت آفرینان آب"
+      />
+
+      <meta
+        property="og:title"
+        content={t("seo.contact.title")}
+      />
+
+      <meta
+        property="og:description"
+        content={t("seo.contact.description")}
+      />
+
+      <meta
+        property="og:url"
+        content="https://servatafrinanab.com/contact"
+      />
+
+      <meta
+        property="og:image"
+        content="https://servatafrinanab.com/Logo.png"
       />
       {/* Hero Section */}
       <section

@@ -242,15 +242,63 @@ export default function CategoryDetail() {
         >
 
 
-            <title>{category.name}</title>
+
+            <title>
+                {seo.title || category.name} | ثروت آفرینان آب
+            </title>
+
             <meta
                 name="description"
-                content={seo.description}
+                content={
+                    seo.description ||
+                    category.description
+                }
             />
+
+            {seo.keywords && (
+                <meta
+                    name="keywords"
+                    content={seo.keywords}
+                />
+            )}
+
+            <meta name="robots" content="index, follow" />
+
+            <link
+                rel="canonical"
+                href={`https://servatafrinanab.com/detail-categories/${category._id}`}
+            />
+
+            <meta property="og:type" content="website" />
+
             <meta
-                name="keywords"
-                content={seo.keywords}
+                property="og:site_name"
+                content="ثروت آفرینان آب"
             />
+
+            <meta
+                property="og:title"
+                content={`${seo.title || category.name} | ثروت آفرینان آب`}
+            />
+
+            <meta
+                property="og:description"
+                content={
+                    seo.description ||
+                    category.description
+                }
+            />
+
+            <meta
+                property="og:url"
+                content={`https://servatafrinanab.com/detail-categories/${category._id}`}
+            />
+
+            <meta
+                property="og:image"
+                content={resolveMediaUrl(category.image)}
+            />
+
             {/* =================================================
                 HERO
             ================================================= */}
@@ -423,12 +471,12 @@ export default function CategoryDetail() {
 
                                 )}
 
-                            
+
 
                             </div>
 
 
-                         
+
 
                         </motion.div>
 
@@ -578,7 +626,7 @@ export default function CategoryDetail() {
 
                                 )}
 
-                             
+
 
                             </div>
 

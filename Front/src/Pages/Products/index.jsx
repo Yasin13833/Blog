@@ -210,10 +210,46 @@ export default function Products() {
 
         <main className="w-full min-h-screen bg-[#080d14] text-white">
             <title>{t("seo.products.title")}</title>
+
             <meta
                 name="description"
                 content={t("seo.products.description")}
             />
+
+            <meta name="robots" content="index, follow" />
+
+            <link
+                rel="canonical"
+                href="https://servatafrinanab.com/products"
+            />
+
+            <meta property="og:type" content="website" />
+
+            <meta
+                property="og:site_name"
+                content="ثروت آفرینان آب"
+            />
+
+            <meta
+                property="og:title"
+                content={t("seo.products.title")}
+            />
+
+            <meta
+                property="og:description"
+                content={t("seo.products.description")}
+            />
+
+            <meta
+                property="og:url"
+                content="https://servatafrinanab.com/products"
+            />
+
+            <meta
+                property="og:image"
+                content="https://servatafrinanab.com/Logo.png"
+            />
+
             {/* ================= HERO ================= */}
 
             <section

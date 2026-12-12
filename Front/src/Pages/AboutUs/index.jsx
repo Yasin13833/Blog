@@ -210,10 +210,41 @@ export default function AboutUs() {
   const { t } = useTranslation();
   return (
     <main className="min-h-screen overflow-hidden bg-[#031321] text-white mt-16 ">
-      <title>{t('seo.about.title')}</title>
+      <title>{t("seo.about.title")}</title>
+
       <meta
         name="description"
-        content={t('seo.about.description')}
+        content={t("seo.about.description")}
+      />
+
+
+      <meta name="robots" content="index, follow" />
+
+      <link
+        rel="canonical"
+        href="https://servatafrinanab.com/about"
+      />
+
+      <meta property="og:type" content="website" />
+
+      <meta
+        property="og:title"
+        content={t("seo.about.title")}
+      />
+
+      <meta
+        property="og:description"
+        content={t("seo.about.description")}
+      />
+
+      <meta
+        property="og:url"
+        content="https://servatafrinanab.com/about"
+      />
+
+      <meta
+        property="og:image"
+        content="https://servatafrinanab.com/Logo.png"
       />
       {/* =====================================
           HERO SECTION

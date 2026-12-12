@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import Layout from "../Layout";
-import { AboutUs, Categories, Contact, Detail_Product, Home, Products } from "../Pages";
+import { AboutUs, Categories, Contact, Detail_Product, Home, NotFound, Products } from "../Pages";
 import Detail_Categories from "../Pages/DetailCategories";
 
 
@@ -40,6 +40,10 @@ const router = createBrowserRouter([
             }
 
         ]
+    },
+    {
+        path : '*',
+        element : <NotFound/>
     }
 ])
 
