@@ -6,23 +6,17 @@ import ContactInfo from "./ContactInfo";
 import Category from "./Category";
 
 export default function Home() {
-  const { t } = useTranslation();
 
   return (
     <>
-      <title>{t("seo.home.title")}</title>
+      <title>ثروت آفرینان آب | تجهیزات آبیاری و راهکارهای نوین کشاورزی</title>
 
       <meta
         name="description"
-        content={t("seo.home.description")}
+        content="ثروت آفرینان آب؛ عرضه تجهیزات آبیاری قطره‌ای، بارانی و تحت فشار، پمپ و لوازم کشاورزی با مشاوره فنی."
       />
 
-      <meta
-        name="keywords"
-        content={t("seo.home.keywords")}
-      />
-
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content="index, follow, max-image-preview:large" />
 
       <link
         rel="canonical"
@@ -30,26 +24,20 @@ export default function Home() {
       />
 
       <meta property="og:type" content="website" />
-
-      <meta
-        property="og:site_name"
-        content="ثروت آفرینان آب"
-      />
+      <meta property="og:site_name" content="ثروت آفرینان آب" />
+      <meta property="og:locale" content="fa_IR" />
 
       <meta
         property="og:title"
-        content={t("seo.home.title")}
+        content="ثروت آفرینان آب | تجهیزات آبیاری و راهکارهای نوین کشاورزی"
       />
 
       <meta
         property="og:description"
-        content={t("seo.home.description")}
+        content="ثروت آفرینان آب؛ عرضه تجهیزات آبیاری قطره‌ای، بارانی و تحت فشار، پمپ و لوازم کشاورزی با مشاوره فنی."
       />
 
-      <meta
-        property="og:url"
-        content="https://servatafrinanab.com/"
-      />
+      <meta property="og:url" content="https://servatafrinanab.com/" />
 
       <meta
         property="og:image"
