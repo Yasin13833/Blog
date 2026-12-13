@@ -9,7 +9,7 @@ export default function Home() {
 
   return (
     <>
-      <title>ثروت آفرینان آب | تجهیزات آبیاری و راهکارهای نوین کشاورزی</title>
+      <title>ثروت آفرینان آب</title>
 
       <meta
         name="description"
