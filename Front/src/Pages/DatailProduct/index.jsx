@@ -411,7 +411,7 @@ export default function ProductDetail() {
                                         duration: 0.5,
                                     }}
                                     src={resolveMediaUrl(
-                                        images[activeImage]
+                                        images.length > 0 ? images[activeImage] : images
                                     )}
                                     alt={product.name}
                                     className="
