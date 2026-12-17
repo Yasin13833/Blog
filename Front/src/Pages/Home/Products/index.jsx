@@ -275,7 +275,6 @@ export default function Products() {
                 }}
                 className="
   flex
-  flex-wrap
   gap-2
   mt-auto
 "
