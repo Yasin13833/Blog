@@ -188,19 +188,9 @@ export default function ProductDetail() {
     const category = data.category;
     const relatedProducts = data.relatedProducts || [];
 
-    // =====================================================
-    // IMAGES
-    // =====================================================
 
-    const images = [
-        product.thumbnail,
-        ...(product.images || []),
-    ].filter(Boolean);
 
-    // اگر فقط thumbnail داشت
-    if (images.length === 0) {
-        images.push("");
-    }
+ 
 
     // =====================================================
     // SPECIFICATIONS
@@ -398,7 +388,6 @@ export default function ProductDetail() {
                                 {/* Product Image */}
 
                                 <motion.img
-                                    key={images[activeImage]}
                                     initial={{
                                         opacity: 0,
                                         scale: 1.08,
@@ -411,7 +400,7 @@ export default function ProductDetail() {
                                         duration: 0.5,
                                     }}
                                     src={resolveMediaUrl(
-                                        images.length > 0 ? images[activeImage] : images
+                                        product.thumbnail
                                     )}
                                     alt={product.name}
                                     className="
@@ -473,53 +462,7 @@ export default function ProductDetail() {
                                 )}
                             </div>
 
-                            {/* Thumbnails */}
-
-                            {images.length > 1 && (
-                                <div
-                                    className="
-                                        flex
-                                        gap-3
-                                        mt-4
-                                        flex-wrap
-                                    "
-                                >
-                                    {images.map((image, index) => (
-                                        <button
-                                            key={index}
-                                            onClick={() =>
-                                                setActiveImage(index)
-                                            }
-                                            className={`
-                                                w-20
-                                                h-20
-                                                rounded-xl
-                                                overflow-hidden
-                                                bg-[#101720]
-                                                border
-                                                transition-all
-                                                duration-300
-
-                                                ${activeImage === index
-                                                    ? "border-lime-400"
-                                                    : "border-white/10 hover:border-white/30"
-                                                }
-                                            `}
-                                        >
-                                            <img
-                                                src={resolveMediaUrl(image)}
-                                                alt=""
-                                                className="
-                                                    w-full
-                                                    h-full
-                                                    object-contain
-                                                    p-2
-                                                "
-                                            />
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
+                         
                         </motion.div>
 
                         {/* =================================================
