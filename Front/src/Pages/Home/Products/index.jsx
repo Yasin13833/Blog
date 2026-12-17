@@ -90,6 +90,9 @@ export default function Products() {
   shrink-0
   overflow-hidden
   bg-[#0A1B2B]
+  flex
+  items-center
+  justify-center
 ">
 
               <motion.img
@@ -98,10 +101,10 @@ export default function Products() {
                 decoding='async'
                 alt={e.name}
                 className="
-  absolute
+  
   inset-0
-  w-full
-  h-full
+  w-[90%]
+  h-[90%]
   object-cover
   object-center
   select-none
