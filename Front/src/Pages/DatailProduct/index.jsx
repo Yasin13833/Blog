@@ -54,6 +54,7 @@ export default function ProductDetail() {
 
 
                 if (result?.success) {
+                    console.log(result)
                     setData(result.data);
                     setSeo({
                         title: result.data.product.seo.title,
@@ -399,9 +400,9 @@ export default function ProductDetail() {
                                     transition={{
                                         duration: 0.5,
                                     }}
-                                    src={resolveMediaUrl(
+                                    src={
                                         product.thumbnail
-                                    )}
+                                    }
                                     alt={product.name}
                                     className="
                                         relative
