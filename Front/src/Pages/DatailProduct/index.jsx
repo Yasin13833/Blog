@@ -858,7 +858,7 @@ export default function ProductDetail() {
                                         />
 
                                         <img
-                                            src={resolveMediaUrl(item.thumbnail)}
+                                            src={item.thumbnail}
                                             alt={item.name}
                                             className="
                                         relative
