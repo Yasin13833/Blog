@@ -103,10 +103,9 @@ export default function Products() {
                 className="
   
   inset-0
-  w-[90%]
-  h-[90%]
-  object-cover
-  object-center
+  w-full
+  h-full
+  object-contain
   select-none
   transition-transform
   duration-700
@@ -222,7 +221,7 @@ export default function Products() {
   font-semibold
   mb-3
   leading-snug
-  break-words
+  wrap-break-word
 "
               >
                 {e.name}
@@ -253,7 +252,7 @@ export default function Products() {
   sm:mb-6
   max-w-full
   line-clamp-2
-  break-words
+  wrap-break-word
 "
               >
                 {e.shortDescription}
@@ -295,7 +294,7 @@ export default function Products() {
   text-[10px]
   sm:text-xs
   text-white/60
-  break-words
+  wrap-break-word
 "
                 >
                   {e.sku}
@@ -423,10 +422,10 @@ export default function Products() {
           }}
           className="
   text-2xl
-  min-[375px]:text-3xl
-  sm:text-4xl
-  lg:text-5xl
-  xl:text-6xl
+  min-[375px]:text-1xl
+  sm:text-2xl
+  lg:text-3xl
+  xl:text-4xl
   font-semibold
   max-w-xl
   leading-[1.3]
@@ -503,7 +502,7 @@ export default function Products() {
         navigation
         modules={[Autoplay, Navigation]}
         breakpoints={{
-          640: {
+          740: {
             slidesPerView: 2,
             spaceBetween: 16,
           },

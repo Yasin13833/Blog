@@ -339,9 +339,9 @@ export default function Products() {
 
                     <h1
                         className="
-                text-4xl
-                sm:text-5xl
-                lg:text-7xl
+                text-3xl
+                sm:text-4xl
+                lg:text-5xl
                 font-semibold
                 leading-tight
                 max-w-3xl

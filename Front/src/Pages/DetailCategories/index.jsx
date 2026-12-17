@@ -560,9 +560,8 @@ export default function CategoryDetail() {
 
                             <h1
                                 className="
-                                    text-4xl
-                                    sm:text-5xl
-                                    lg:text-6xl
+                                    text-3xl
+                                    sm:text-4xl
                                     font-semibold
                                     leading-[1.15]
                                 "

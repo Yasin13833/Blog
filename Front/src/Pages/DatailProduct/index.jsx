@@ -540,9 +540,9 @@ export default function ProductDetail() {
 
                             <h1
                                 className="
-                                    text-4xl
-                                    sm:text-5xl
-                                    lg:text-6xl
+                                    text-3xl
+                                    sm:text-4xl
+                                    lg:text-5xl
                                     font-semibold
                                     leading-[1.15]
                                 "
@@ -704,6 +704,9 @@ export default function ProductDetail() {
                                     hover:border-lime-400/30
                                     transition-all
                                     duration-500
+                                    flex
+                                    flex-col
+                                    items-center
                                 "
                             >
                                 <div
@@ -733,6 +736,8 @@ export default function ProductDetail() {
                                         text-lg
                                         font-semibold
                                         mb-3
+                                        text-center
+                                        leading-9
                                     "
                                 >
                                     {feature.title}
@@ -744,6 +749,7 @@ export default function ProductDetail() {
                                             text-sm
                                             text-white/40
                                             leading-7
+                                            text-justify
                                         "
                                     >
                                         {feature.description}

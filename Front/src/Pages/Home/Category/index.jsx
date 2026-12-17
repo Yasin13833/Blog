@@ -140,15 +140,15 @@ export default function Category() {
           <h2
             className="
   text-xl
-  min-[375px]:text-2xl
-  sm:text-3xl
-  md:text-4xl
-  lg:text-5xl
+  min-[375px]:text-1xl
+  sm:text-2xl
+  md:text-3xl
+  lg:text-4xl
   font-semibold
   max-w-xl
   leading-[1.4]
-  sm:leading-tight
-  text-balance
+  sm:leading-[1.7]
+
   mb-3
   sm:mb-5
 "

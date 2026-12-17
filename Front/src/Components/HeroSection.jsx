@@ -23,8 +23,7 @@ export default function Slider() {
                 flex
                 items-center
                 w-full
-                min-h-[650px]
-                min-h-[calc(100svh-60px)]
+                min-h-162.5
                 overflow-hidden
                 bg-[#061B32]
                 border-b border-white/10
@@ -62,12 +61,12 @@ export default function Slider() {
                     absolute
                     inset-0
                     -z-10
-                    bg-gradient-to-b
+                    bg-linear-to-b
                     from-[#061B32]/55
                     via-[#061B32]/35
                     to-[#061B32]/80
 
-                    lg:bg-gradient-to-r
+                    lg:bg-linear-to-r
                     lg:from-[#061B32]/95
                     lg:via-[#061B32]/65
                     lg:to-[#061B32]/10
@@ -88,7 +87,7 @@ export default function Slider() {
                     bottom-0
                     -z-10
                     h-40
-                    bg-gradient-to-t
+                    bg-linear-to-t
                     from-[#061B32]/80
                     to-transparent
                 "
@@ -117,10 +116,7 @@ export default function Slider() {
                     md:px-16
                     md:gap-8
 
-                    lg:w-1/2
-                    lg:mx-0
-                    lg:items-start
-                    lg:text-start
+                   
                     lg:px-12
 
                     xl:px-20
@@ -167,15 +163,15 @@ export default function Slider() {
 drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]
                         font-bold
                         leading-[1.7]
-                        break-words
+                        wrap-break-word
                         text-2xl
 
                         sm:text-3xl
-                        md:text-4xl
+                        md:text-2xl
 
-                        lg:text-4xl
-                        xl:text-5xl
-                        2xl:text-6xl
+                        lg:text-2xl
+                        xl:text-3xl
+                        2xl:text-4xl
                     "
                 >
                     {slider.title}
@@ -196,7 +192,7 @@ drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]
     drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]
     text-sm
     leading-8
-    break-words
+    wrap-break-word
 
     sm:text-base
     sm:leading-9
@@ -258,7 +254,7 @@ drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]
                     bottom-0
                     inset-x-0
                     h-px
-                    bg-gradient-to-r
+                    bg-linear-to-r
                     from-transparent
                     via-white/30
                     to-transparent
