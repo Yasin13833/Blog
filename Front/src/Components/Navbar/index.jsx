@@ -226,7 +226,7 @@ export default function Navbar() {
             "
           >
             <img
-              src="/Logo.png"
+              src="/Logo.webp"
               alt="logo"
               className="w-full h-full object-cover"
               onClick={() => navigate('/')}
