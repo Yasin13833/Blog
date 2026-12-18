@@ -8,10 +8,10 @@ export default function Layout() {
   return (
     <>
       <Navbar />
-      <div className='w-full h-max'>
+      <main className='w-full h-max'>
         <ScrollToTop/>
         <Outlet />
-      </div>
+      </main>
       <Footer />
 
     </>
