@@ -4,9 +4,16 @@
   "url": "https://servatafrinanab.com",
   "entries": [
     {
+      "identifier": "https://servatafrinanab.com/llms.txt",
+      "displayName": "سایت ثروت آفرینان آب",
       "url": "https://servatafrinanab.com/llms.txt",
-      "type": "llms-txt",
-      "description": "سایت ثروت آفرینان آب متعلق به یک شرکت خصوصی است که در زمینه لوله و اتصالات کشاورزی فعالیت دارد"
+      "type": "text/markdown",
+      "description": "سایت ثروت آفرینان آب متعلق به یک شرکت خصوصی است که در زمینه لوله و اتصالات کشاورزی فعالیت دارد.",
+      "representativeQueries": [
+        "ثروت آفرینان آب",
+        "لوله و اتصالات کشاورزی",
+        "اتصالات پلی اتیلن"
+      ]
     }
   ]
 }
