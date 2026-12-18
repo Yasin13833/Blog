@@ -167,7 +167,7 @@ export default function Navbar() {
         fixed top-0 left-0 right-0
         z-50
 
-        bg-gradient-to-r
+        bg-linear-to-r
         from-[#061B32]/85
         via-[#0B3655]/75
         to-[#126078]/70
@@ -184,7 +184,7 @@ export default function Navbar() {
         before:inset-x-10
         before:top-0
         before:h-px
-        before:bg-gradient-to-r
+        before:bg-linear-to-r
         before:from-transparent
         before:via-cyan-200/50
         before:to-transparent
@@ -194,7 +194,7 @@ export default function Navbar() {
           className="
             h-full
             w-full
-            max-w-[1440px]
+            max-w-360
             mx-auto
             px-4
             sm:px-6
@@ -247,9 +247,9 @@ export default function Navbar() {
             "
           >
             {Object.keys(navbar)?.map((item, index) => (
-              <NavLink
-                key={index}
-                className={({ isActive }) => `
+              <li key={index}>
+                <NavLink
+                  className={({ isActive }) => `
                   text-xs
                   lg:text-sm
                   xl:text-base
@@ -274,14 +274,15 @@ export default function Navbar() {
                   after:rounded-2xl
                   hover:after:scale-x-100
                   ${isActive
-                    ? "text-(--primary)"
-                    : "text-white"
-                  }
+                      ? "text-(--primary)"
+                      : "text-white"
+                    }
                 `}
-                to={item === "home" ? "/" : `/${item}`}
-              >
-                {navbar[item]}
-              </NavLink>
+                  to={item === "home" ? "/" : `/${item}`}
+                >
+                  {navbar[item]}
+                </NavLink>
+              </li>
             ))}
           </ul>
 
