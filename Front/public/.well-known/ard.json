@@ -1,5 +1,12 @@
 {
   "name": "ثروت آفرینان آب",
   "description": "فروشگاه تخصصی لوله و اتصالات کشاورزی",
-  "url": "https://servatafrinanab.com"
+  "url": "https://servatafrinanab.com",
+  "entries": [
+    {
+      "url": "https://servatafrinanab.com/llms.txt",
+      "type": "llms-txt",
+      "description": "سایت ثروت آفرینان آب متعلق به یک شرکت خصوصی است که در زمینه لوله و اتصالات کشاورزی فعالیت دارد"
+    }
+  ]
 }
