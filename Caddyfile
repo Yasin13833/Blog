@@ -11,6 +11,10 @@
 	@docs path /api-docs*
 	respond @docs 404
 
+	# Dynamic sitemap comes from the API (built from the database).
+	@sitemap path /sitemap.xml
+	reverse_proxy @sitemap api:5000
+
 	reverse_proxy front:80
 	header {
 		-Server
