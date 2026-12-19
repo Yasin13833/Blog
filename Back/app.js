@@ -22,6 +22,7 @@ import adminProductRouter from "./Routes/Admin/Product.js";
 import adminDashboardRouter from "./Routes/Admin/Dashboard.js";
 import adminMediaRouter from "./Routes/Admin/Media.js";
 import swaggerSpec from "./Utils/Swagger.js";
+import { getSitemap } from "./Controllers/seo.js";
 
 const __filename = fileURLToPath(import.meta.url);
 export const __dirname = path.dirname(__filename);
@@ -98,7 +99,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRouter);
-
+app.get("/sitemap.xml", getSitemap);
 app.use("/api/public", PublicLanguage);
 app.use("/api/public/home", publicHomeRouter);
 app.use("/api/public/brands", publicBrandRouter);
