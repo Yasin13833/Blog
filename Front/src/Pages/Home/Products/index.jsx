@@ -142,8 +142,9 @@ export default function Products() {
                 }}
                 className="
               absolute
-              top-5
-              right-5
+              top-0
+              right-6/12
+              transform translate-6/12
               px-3
               py-1.5
               rounded-full
@@ -275,8 +276,10 @@ export default function Products() {
                 }}
                 className="
   flex
+  flex-col
   gap-2
   mt-auto
+  items-center
 "
               >
 
@@ -294,6 +297,7 @@ export default function Products() {
   sm:text-xs
   text-white/60
   wrap-break-word
+  text-center
 "
                 >
                   {e.sku}
