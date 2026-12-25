@@ -148,12 +148,13 @@ export default function Products() {
               px-3
               py-1.5
               rounded-full
-              bg-black/60
+              bg-black/20
               backdrop-blur-md
               border
               border-white/10
               text-xs
               text-lime-400
+              text-nowrap
             "
               >
                 {e.categoryId?.name}
