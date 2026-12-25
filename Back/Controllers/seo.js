@@ -37,7 +37,7 @@ export const getSitemap = catchAsync(async (req, res) => {
 
   for (const cat of categories) {
     xml += `  <url>\n`;
-    xml += `    <loc>${BASE_URL}/categories/${cat._id}</loc>\n`;
+    xml += `    <loc>${BASE_URL}/detail-categories/${cat._id}</loc>\n`;
     xml += `    <lastmod>${formatDate(cat.updatedAt)}</lastmod>\n`;
     xml += `    <changefreq>weekly</changefreq>\n`;
     xml += `    <priority>0.8</priority>\n`;
