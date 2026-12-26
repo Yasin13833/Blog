@@ -23,7 +23,8 @@ export default function Category() {
   const lang = i18n.language;
 
   const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     (async () => {
       const result = await fetchData(
@@ -32,10 +33,10 @@ export default function Category() {
 
       if (!result?.success) {
         Notify("error", "خطا در بارگزاری دسته بندی ها");
-        setLoading(false)
+        setLoading(false);
         return;
       }
-      setLoading(false)
+      setLoading(false);
       setCategories(result?.data || []);
     })();
   }, [lang]);
@@ -72,14 +73,7 @@ export default function Category() {
           opacity: 0,
           y: 20,
         }}
-        whileInView={{
-          opacity: 1,
-          y: 0,
-        }}
-        viewport={{
-          once: true,
-          amount: 0.15,
-        }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{
           duration: 0.45,
           ease: [0.22, 1, 0.36, 1],
@@ -117,7 +111,7 @@ export default function Category() {
             transition={{
               duration: 0.35,
               delay: 0.08,
-              ease: "easeOut"
+              ease: "easeOut",
             }}
             className="
   text-[10px]
@@ -178,7 +172,7 @@ export default function Category() {
 
           {/* View All */}
 
-          <Link to={'/categories'}>
+          <Link to={"/categories"}>
             <motion.div
               whileHover={{
                 x: 6,
@@ -202,29 +196,15 @@ export default function Category() {
             >
               <FiArrowRight />
               <span>{category.viewAll}</span>
-
             </motion.div>
           </Link>
         </div>
 
         {/* ================= CATEGORY CARDS ================= */}
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{
-            once: true,
-            amount: 0.1,
-          }}
-          variants={{
-            hidden: {},
-            visible: {
-              transition: {
-                staggerChildren: 0.06,
-              },
-            },
-          }}
-          className="
+        {loading ? (
+          <div
+            className="
   w-full
   grid
   grid-cols-1
@@ -236,34 +216,62 @@ export default function Category() {
   lg:gap-5
   2xl:gap-6
 "
-        >
-          {loading ? <HomeCategorySkeleton /> : categories?.map((item, index) => (
-            <Link to={`detail-categories/${item._id}`} key={index}>
-              <motion.div
-                variants={{
-                  hidden: {
-                    opacity: 0,
-                    y: 18,
-                  },
-
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: {
-                      duration: 0.35,
-                      ease: [0.22, 1, 0.36, 1],
+          >
+            <HomeCategorySkeleton />
+          </div>
+        ) : (
+          <motion.div
+            key="categories-loaded"
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: {
+                transition: {
+                  staggerChildren: 0.06,
+                },
+              },
+            }}
+            className="
+  w-full
+  grid
+  grid-cols-1
+  min-[480px]:grid-cols-2
+  lg:grid-cols-3
+  2xl:grid-cols-4
+  gap-3
+  min-[480px]:gap-4
+  lg:gap-5
+  2xl:gap-6
+"
+          >
+            {categories?.map((item) => (
+              <Link to={`/detail-categories/${item._id}`} key={item._id}>
+                <motion.div
+                  variants={{
+                    hidden: {
+                      opacity: 0,
+                      y: 18,
                     },
-                  },
-                }}
-                whileHover={{
-                  backgroundColor: "rgba(255,255,255,0.06)",
-                }}
-                transition={{
-                  backgroundColor: {
-                    duration: 0.2,
-                  },
-                }}
-                className="
+
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: {
+                        duration: 0.35,
+                        ease: [0.22, 1, 0.36, 1],
+                      },
+                    },
+                  }}
+                  whileHover={{
+                    backgroundColor: "rgba(255,255,255,0.06)",
+                  }}
+                  transition={{
+                    backgroundColor: {
+                      duration: 0.2,
+                    },
+                  }}
+                  className="
   group
   h-full
   min-w-0
@@ -284,11 +292,11 @@ export default function Category() {
   rounded-xl
   sm:rounded-2xl
 "
-              >
-                {/* ================= IMAGE ================= */}
+                >
+                  {/* ================= IMAGE ================= */}
 
-                <div
-                  className="
+                  <div
+                    className="
                   w-full
                   h-36
                   sm:h-40
@@ -301,13 +309,13 @@ export default function Category() {
                   bg-black/10
                   relative
                 "
-                >
-                  <img
-                    src={resolveMediaUrl(item.image)}
-                    alt={item.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="
+                  >
+                    <img
+                      src={resolveMediaUrl(item.image)}
+                      alt={item.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="
                     w-full
                     h-full
                     object-contain
@@ -316,12 +324,12 @@ export default function Category() {
                     ease-out
                     group-hover:scale-110
                   "
-                  />
+                    />
 
-                  {/* Image Overlay */}
+                    {/* Image Overlay */}
 
-                  <div
-                    className="
+                    <div
+                      className="
                     absolute
                     inset-0
 
@@ -336,13 +344,12 @@ export default function Category() {
                     transition-opacity
                     duration-300
                   "
-                  />
-                </div>
+                    />
+                  </div>
 
-
-                {/* ================= TITLE ================= */}
-                <h3
-                  className="
+                  {/* ================= TITLE ================= */}
+                  <h3
+                    className="
                   text-xs
 
                   sm:text-sm
@@ -360,14 +367,14 @@ export default function Category() {
 
                   group-hover:text-lime-300
                 "
-                >
-                  {item.name}
-                </h3>
+                  >
+                    {item.name}
+                  </h3>
 
-                {/* ================= DESCRIPTION ================= */}
+                  {/* ================= DESCRIPTION ================= */}
 
-                <p
-                  className="
+                  <p
+                    className="
                   sm:text-[14px]
                   leading-6
                   text-justify
@@ -375,14 +382,14 @@ export default function Category() {
                   line-clamp-3
                   mb-5
                 "
-                >
-                  {item.description}
-                </p>
+                  >
+                    {item.description}
+                  </p>
 
-                {/* ================= ARROW ================= */}
+                  {/* ================= ARROW ================= */}
 
-                <div
-                  className="
+                  <div
+                    className="
                   mt-auto
 
                   w-7
@@ -408,18 +415,18 @@ export default function Category() {
 
                   group-hover:translate-x-1
                 "
-                >
-                  <FiArrowRight
-                    className="
+                  >
+                    <FiArrowRight
+                      className="
                     text-xs
                   "
-                  />
-                </div>
+                    />
+                  </div>
 
-                {/* ================= DECORATIVE GLOW ================= */}
+                  {/* ================= DECORATIVE GLOW ================= */}
 
-                <div
-                  className="
+                  <div
+                    className="
                   absolute
 
                   -bottom-16
@@ -443,11 +450,12 @@ export default function Category() {
 
                   pointer-events-none
                 "
-                />
-              </motion.div>
-            </Link>
-          ))}
-        </motion.div>
+                  />
+                </motion.div>
+              </Link>
+            ))}
+          </motion.div>
+        )}
       </motion.div>
     </section>
   );
